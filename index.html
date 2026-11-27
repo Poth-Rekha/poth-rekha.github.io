@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pothrekha · পথরেখা</title>
+<meta name="description" content="শূন্য থেকে প্রফেশনাল: সাইবার সিকিউরিটি, AI/ML, ডেটা সায়েন্স, ওয়েব ডেভেলপমেন্ট আর ক্লাউড/DevOps-এর ফ্রি, ধাপে ধাপে ক্যারিয়ার রোডম্যাপ।">
+<meta property="og:title" content="Pothrekha · পথরেখা">
+<meta property="og:description" content="তোমার ক্যারিয়ারের পথরেখা। শূন্য থেকে প্রফেশনাল, পুরোপুরি ফ্রি।">
+<meta name="theme-color" content="#0E1726">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: landing (hero + auth + path previews) → app shell with sticky top bar; views: today (sheet + rail), roadmap timeline, paths gallery, quiz, glossary, guide */
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --sunk:#E8ECF3; --line:#D5DCE6; --line-soft:#E6EAF1;
+  --ink:#0E1726; --muted:#55627A; --faint:#8592A8;
+  --brand:#4F46E5; --brand-ink:#FFFFFF; --brand-soft:#E8E7FC;
+  --ok:#15803D; --ok-soft:#DCF3E4; --info:#2052A6; --info-soft:#DFE8F8; --warn:#8A5A00; --warn-soft:#FBF0D3;
+  --pc:#4F46E5; /* active path color */
+  --shadow:0 1px 2px rgba(14,23,38,.06),0 10px 30px -14px rgba(14,23,38,.22);
+  --f-display:"Sora","Hind Siliguri",system-ui,sans-serif;
+  --f-body:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0A1019; --surface:#121A26; --sunk:#192333; --line:#253246; --line-soft:#1C2737;
+  --ink:#E8EDF5; --muted:#9AA8BC; --faint:#6C7A90;
+  --brand:#8B85FF; --brand-ink:#0B0A26; --brand-soft:#221F4A;
+  --ok:#4ADE80; --ok-soft:#113024; --info:#8AB4F8; --info-soft:#17263E; --warn:#F0C35A; --warn-soft:#33280E;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -16px rgba(0,0,0,.7); color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.2;text-wrap:balance;letter-spacing:-.01em}
+a{color:var(--info)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:6px}
+code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:1px 6px;border-radius:5px;word-break:break-word}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.container{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--surface);padding:9px 16px;border-radius:10px;font-size:14.5px;text-decoration:none;color:var(--ink);font-weight:500;transition:border-color .15s,transform .15s,background .15s}
+.btn:hover{border-color:var(--faint)}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.path{background:var(--pc);border-color:var(--pc);color:#fff;font-weight:600}
+.btn:disabled{opacity:.4;cursor:default}
+.btn svg{width:16px;height:16px}
+
+/* Logo */
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{font-family:var(--f-display);font-size:18px;font-weight:700;letter-spacing:-.02em}
+.logo small{display:block;font-size:11px;color:var(--muted);font-family:var(--f-body);margin-top:-2px}
+
+/* ============ Landing ============ */
+.landing{min-height:100vh}
+.lhero{position:relative;overflow:hidden;padding-block:28px 56px;border-bottom:1px solid var(--line);background:
+  radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),
+  radial-gradient(700px 360px at -10% 110%,color-mix(in srgb,#1F8A70 12%,transparent),transparent 70%),var(--bg)}
+.lhero .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
+.lnav{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,420px);gap:48px;align-items:center;margin-top:48px;position:relative}
+@media (max-width:900px){.lgrid{grid-template-columns:1fr;gap:28px;margin-top:28px}}
+.lhero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.lhero h1 .bn{display:block;font-family:var(--f-body);font-weight:700;font-size:.62em;letter-spacing:0;color:var(--brand);margin-top:10px}
+.lhero .lead{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:54ch;margin:18px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:500}
+.pchip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.lstats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
+.lstats b{display:block;font-family:var(--f-display);font-size:26px;font-weight:700}
+.lstats span{font-size:13px;color:var(--muted)}
+.authcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.authcard h2{font-size:20px;margin-bottom:4px}
+.authcard p.sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+.atabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:11px;margin-bottom:16px}
+.atabs button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-size:14px;color:var(--muted)}
+.atabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+#authForm{display:flex;flex-direction:column;gap:14px}
+#authForm label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+input[type=date],input[type=search],input[type=text],input[type=password]{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+input:focus{outline:2px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:0;border-color:var(--brand)}
+.authmsg{font-size:13.5px;color:#C2410C;min-height:1.2em}
+.sync{font-size:12px;color:var(--faint)}
+.lsection{padding-block:56px}
+.lsection h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+.lsection .sub{color:var(--muted);max-width:60ch;margin:0 0 26px}
+.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.how{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.how .n{font-family:var(--f-mono);font-size:12px;color:var(--brand);font-weight:600}
+.how b{display:block;font-family:var(--f-display);font-size:16.5px;margin:6px 0 4px}
+.how span{color:var(--muted);font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.pcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.pcard .ph{display:flex;align-items:center;gap:12px}
+.pcard .glyph{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);flex:none}
+.pcard .glyph svg{width:24px;height:24px}
+.pcard h3{font-size:18px}
+.pcard .en{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.pcard p{margin:0;color:var(--muted);font-size:14.5px}
+.jobs{display:flex;flex-wrap:wrap;gap:6px}
+.jobs span{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.pmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-family:var(--f-mono)}
+.pcard .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.pcard .pbar{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden}
+.pcard .pbar i{display:block;height:100%;background:var(--c)}
+.pcard.active{outline:2px solid var(--c);outline-offset:-2px}
+.lfoot{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:13.5px}
+.lfoot .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ============ App shell ============ */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 90%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.topbar .container{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+.pathpick{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 12px 5px 8px;font-size:13.5px;font-weight:600;text-decoration:none;color:var(--ink);white-space:nowrap}
+.pathpick i{width:10px;height:10px;border-radius:50%;background:var(--pc)}
+.pathpick:hover{border-color:var(--faint)}
+.tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:8px 13px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap;font-size:14.5px}
+.tabs a:hover{color:var(--ink);background:var(--sunk)}
+.tabs a[aria-current="page"]{color:var(--ink);background:var(--sunk);font-weight:600}
+.userchip{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.userchip b{font-family:var(--f-mono);color:var(--ink);font-weight:600}
+.linkbtn{border:0;background:none;padding:0;color:var(--info);text-decoration:underline;font-size:13px}
+@media (max-width:820px){.tabs{order:3;width:100%;margin:0 0 8px}.userchip{margin-left:auto}.logo small{display:none}}
+main{padding-block:26px 72px}
+.view{display:flex;flex-direction:column;gap:20px}
+.pagehead{display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.pagehead h1{font-size:clamp(26px,3.4vw,36px);font-weight:700}
+.pagehead p{color:var(--muted);margin:0}
+
+/* Today */
+.today{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:980px){.today{grid-template-columns:minmax(0,1fr)}}
+.sheet{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.dayhero{padding:26px 28px 22px;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start;position:relative;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 7%,transparent),transparent 80%)}
+.dayhero::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--pc)}
+.dayhero h1{font-size:clamp(24px,3.2vw,32px);margin:6px 0 6px;font-weight:700}
+.dayhero .goal{color:var(--muted);margin:0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--sunk);color:var(--muted);white-space:nowrap;font-family:var(--f-mono)}
+.pill.today{background:var(--info-soft);color:var(--info)}
+.pill.done{background:var(--ok-soft);color:var(--ok)}
+.ring{width:74px;height:74px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:14px}
+.block{padding:22px 28px;border-bottom:1px solid var(--line-soft)}
+.block:last-child{border-bottom:0}
+.block h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-weight:600}
+.block h3 svg{width:18px;height:18px;color:var(--pc)}
+.why{background:color-mix(in srgb,var(--pc) 10%,var(--surface));border-radius:12px;padding:14px 16px;margin:0;max-width:74ch}
+.fix{background:var(--ok-soft);border-radius:12px;padding:14px 16px;margin:0;max-width:74ch}
+.tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--bg);transition:background .2s,border-color .2s}
+.task.checked{background:var(--ok-soft);border-color:transparent}
+.task.checked .tt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ok)}
+.cb{width:26px;height:26px;border-radius:8px;border:2px solid var(--faint);background:var(--surface);display:grid;place-items:center;padding:0;margin-top:1px;transition:background .15s,border-color .15s}
+.cb:hover{border-color:var(--pc)}
+.cb svg{width:15px;height:15px;opacity:0;color:#fff}
+.task.checked .cb{background:var(--ok);border-color:var(--ok)}
+.task.checked .cb svg{opacity:1}
+.tid{font-family:var(--f-mono);font-size:11px;color:var(--faint);margin-right:6px}
+.tt{font-weight:500}
+.tnote{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.tnote b{color:var(--ink)}
+.task.checked .tnote{display:none}
+a.go{display:inline-flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;font-family:var(--f-mono);text-decoration:none;padding:4px 10px;border-radius:8px;background:var(--surface);border:1px solid var(--line);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+a.go:hover{border-color:var(--info)}
+a.go svg{width:13px;height:13px;flex:none}
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.term{border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:var(--bg)}
+.term b{display:block;font-family:var(--f-display);font-size:14px;font-weight:600}
+.term span{font-size:13.5px;color:var(--muted)}
+.dayfoot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:16px 28px;background:var(--bg)}
+.rail{display:flex;flex-direction:column;gap:16px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px)}
+@media (max-width:980px){.rail{position:static}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats b{display:block;font-family:var(--f-mono);font-size:18px;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:var(--muted)}
+.bar{height:8px;background:var(--sunk);border-radius:4px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--pc);transition:width .4s}
+.calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calhead h4{font-size:15px;font-weight:600}
+.calhead .btn{padding:4px 11px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.dow{text-align:center;font-size:10.5px;color:var(--faint);padding-bottom:3px}
+.cell{aspect-ratio:1;max-width:100%;border-radius:8px;background:var(--bg);border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;padding:0;font-family:var(--f-mono)}
+.cell .n{color:var(--muted)}
+.cell .d{font-size:9.5px;font-weight:600;padding:0 4px;border-radius:4px;background:var(--sunk)}
+.cell.out{opacity:.35}
+.cell.rest{background:repeating-linear-gradient(135deg,var(--bg) 0 4px,var(--sunk) 4px 6px)}
+.cell.isToday{border-color:var(--info)}
+.cell.sel{outline:2px solid var(--pc);outline-offset:-2px}
+.cell .d.done{background:var(--ok);color:#fff}
+.cell .d.cur{background:var(--pc);color:#fff}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:middle}
+.settings{display:flex;flex-direction:column;gap:12px}
+.settings label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
+.restdays{display:flex;gap:5px;flex-wrap:wrap}
+.restdays button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 9px;font-size:13px}
+.restdays button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.welcome{padding:34px 30px}
+.welcome h1{font-size:clamp(26px,3.6vw,36px);margin:8px 0 12px;font-weight:700}
+.welcome p{color:var(--muted);max-width:62ch}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:22px 0}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.step .mono{color:var(--pc);font-size:12px;font-weight:600}
+.step b{display:block;margin:4px 0 2px}
+.step span{font-size:13.5px;color:var(--muted)}
+.startrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.startrow input{width:auto}
+
+/* Roadmap */
+.stagehead{display:flex;flex-direction:column;gap:4px;padding:20px 0 4px;margin-top:8px;border-top:2px solid var(--line)}
+.stagehead:first-child{border-top:0;margin-top:0;padding-top:0}
+.stagehead .mono{color:var(--pc);font-size:12px;letter-spacing:.12em;font-weight:600}
+.stagehead h2{font-size:24px}
+.stagehead p{margin:0;color:var(--muted);max-width:75ch}
+.timeline{display:flex;flex-direction:column;gap:16px}
+.phase{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 16px}
+.phase .node{display:flex;flex-direction:column;align-items:center}
+.phase .node b{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;background:var(--pc);color:#fff}
+.phase .node i{flex:1;width:2px;background:var(--line);margin-top:6px}
+.phase .body{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);min-width:0}
+.phase .ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.phase h2{font-size:18px;font-weight:600}
+.phase .desc{color:var(--muted);margin:6px 0 12px;max-width:75ch}
+.phase .pbar{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden;margin-bottom:14px}
+.phase .pbar i{display:block;height:100%;background:var(--pc)}
+.daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.dl{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--bg);text-align:left;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit}
+.dl:hover{border-color:var(--faint)}
+.dl .top{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--faint)}
+.dl b{font-weight:600;font-size:14.5px}
+.dl small{font-size:12.5px;color:var(--muted)}
+.dl.done{background:var(--ok-soft);border-color:transparent}
+.dl.cur{border-color:var(--pc);box-shadow:inset 0 0 0 1px var(--pc)}
+
+/* Quiz */
+.quiz{max-width:760px;margin:0 auto;width:100%}
+.qprog{display:flex;gap:4px;margin-bottom:18px}
+.qprog i{flex:1;height:5px;border-radius:3px;background:var(--sunk)}
+.qprog i.on{background:var(--brand)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shadow)}
+.qcard h2{font-size:clamp(20px,2.6vw,26px);margin:8px 0 18px;font-weight:700}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:14px 16px;font-size:15px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--brand)}
+.opt[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.opt .k{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--sunk);font-family:var(--f-mono);font-size:12px;flex:none}
+.opt[aria-pressed="true"] .k{background:var(--brand);color:var(--brand-ink)}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.result{display:flex;flex-direction:column;gap:14px}
+.rrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+.rrow.top{outline:2px solid var(--c);outline-offset:-2px}
+.rrow .pct{font-family:var(--f-display);font-size:26px;font-weight:800;color:var(--c);min-width:70px}
+.rrow h3{font-size:17px}
+.rrow p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.rrow .why{background:none;padding:0;margin-top:6px;font-size:13.5px}
+@media (max-width:620px){.rrow{grid-template-columns:1fr}.rrow .pct{min-width:0}}
+
+/* Glossary / guide */
+.gsearch{max-width:420px}
+.glist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.gitem{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.gitem b{font-family:var(--f-display);font-size:15px;font-weight:600}
+.gitem p{margin:4px 0 8px;font-size:14px;color:var(--muted)}
+.gitem button{border:0;background:var(--sunk);border-radius:6px;padding:2px 8px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.guide .card h3{font-size:17px;margin-bottom:8px;font-weight:600}
+.guide .card p,.guide .card li{color:var(--muted);font-size:14.5px}
+.guide .card ul{padding-left:20px;margin:6px 0 0;display:flex;flex-direction:column;gap:4px}
+.guide .card.warn{background:var(--warn-soft);border-color:transparent}
+.guide .card.warn h3,.guide .card.warn p,.guide .card.warn li{color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);z-index:40;box-shadow:var(--shadow)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M9 30c6 0 6-8 11-8s5-12 11-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="9" cy="30" r="3" fill="#fff"/><circle cx="31" cy="10" r="3.6" fill="#fff"/><circle cx="31" cy="10" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l3.2 3L13 4.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></g></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></g></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="g-cyber" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></g></symbol>
+  <symbol id="g-ml" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3.5 3.5M7 17l3.5-3.5M13.5 10.5 17 7M13.5 13.5 17 17"/></g></symbol>
+  <symbol id="g-ds" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><circle cx="19" cy="8" r="1.2"/></g></symbol>
+  <symbol id="g-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M10 13l-2 2 2 2M14 13l2 2-2 2"/></g></symbol>
+  <symbol id="g-devops" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19h11.5z"/><path d="M10 15l2-2 2 2"/></g></symbol>
+</svg>
+
+<!-- ================= Landing ================= -->
+<div id="landing" class="landing" hidden>
+  <header class="lhero gutter">
+    <svg class="route" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 520 C 200 520, 260 360, 470 380 S 760 520, 880 300 S 1080 80, 1240 120" fill="none" stroke="var(--brand)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
+    <div class="container">
+      <nav class="lnav"><a class="logo" href="#" style="color:var(--brand)"><svg><use href="#i-logo"/></svg><span style="color:var(--ink)"><b>Pothrekha</b><small>পথরেখা</small></span></a><a class="btn" href="#paths-preview">সব পথ দেখো</a></nav>
+      <div class="lgrid">
+        <div>
+          <div class="eyebrow">Zero → Professional · 100% Free</div>
+          <h1>তোমার ক্যারিয়ারের পথরেখা<span class="bn">শূন্য থেকে প্রফেশনাল, ধাপে ধাপে</span></h1>
+          <p class="lead">কোন পথ তোমার জন্য, সেটা কয়েকটা প্রশ্নের উত্তরে খুঁজে নাও। তারপর প্রতিদিনের ছোট ছোট কাজ, প্রতিটার সহজ বাংলা ব্যাখ্যা আর সরাসরি ফ্রি রিসোর্স। কোনো টাকা লাগবে না।</p>
+          <div class="chips" id="heroChips"></div>
+          <div class="lstats"><div><b id="stPaths">৫</b><span>ক্যারিয়ার পথ</span></div><div><b id="stSessions">—</b><span>ধাপে ধাপে সেশন</span></div><div><b id="stTasks">—</b><span>হাতে-কলমের কাজ</span></div></div>
+        </div>
+        <div class="authcard" id="authBox">
+          <h2 id="authTitle">শুরু করো</h2>
+          <p class="sub">একটা ইউজারনেম আর পাসওয়ার্ড, ব্যস। যেকোনো ফোন বা কম্পিউটার থেকে লগইন করা যাবে।</p>
+          <div class="atabs" role="tablist">
+            <button id="tabSignup" role="tab" aria-selected="true" type="button">নতুন অ্যাকাউন্ট</button>
+            <button id="tabLogin" role="tab" aria-selected="false" type="button">লগইন</button>
+          </div>
+          <form id="authForm" novalidate>
+            <label for="uName">ইউজারনেম<input id="uName" type="text" autocomplete="username" placeholder="যেমন: rafi_01" maxlength="20" autocapitalize="none" spellcheck="false"></label>
+            <label for="uPass">পাসওয়ার্ড<input id="uPass" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"></label>
+            <button class="btn primary" id="authBtn" type="submit" style="padding:12px">অ্যাকাউন্ট খোলো</button>
+            <div id="authMsg" class="authmsg" role="alert"></div>
+          </form>
+          <div id="modeNote" class="sync"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <section class="lsection gutter"><div class="container">
+    <h2>কীভাবে কাজ করে</h2><p class="sub">তিনটা ধাপ। বাকিটা প্রতিদিন একটু একটু করে।</p>
+    <div class="howgrid">
+      <div class="how"><span class="n">০১</span><b>কয়েকটা প্রশ্নের উত্তর দাও</b><span>তোমার আগ্রহ, লক্ষ্য আর অভ্যাস দেখে কোন পথ সবচেয়ে মানায়, সেটা দেখানো হবে।</span></div>
+      <div class="how"><span class="n">০২</span><b>পথ বেছে শুরু করো</b><span>যেদিন "শুরু করো" চাপবে, সেদিন Day 1। ক্যালেন্ডারে প্রতিদিনের কাজ নিজে থেকে বসে যাবে।</span></div>
+      <div class="how"><span class="n">০৩</span><b>প্রতিদিন টিক দাও</b><span>প্রতিটা কাজে "কী হচ্ছে" ব্যাখ্যা আর ফ্রি লিংক। কোনো দিন মিস হলে বাকি কাজ সামনে সরে যাবে।</span></div>
+    </div>
+  </div></section>
+  <section class="lsection gutter" id="paths-preview" style="padding-top:0"><div class="container">
+    <h2>৫টা পথ, প্রতিটা শূন্য থেকে প্রফেশনাল</h2><p class="sub">টেক ইন্ডাস্ট্রিতে এখন সবচেয়ে চাহিদার পাঁচটা ক্যারিয়ার। প্রতিটায় তিনটা স্টেজ: বিগিনার, ইন্টারমিডিয়েট আর প্রফেশনাল।</p>
+    <div class="pgrid" id="previewGrid"></div>
+  </div></section>
+  <footer class="lfoot gutter"><div class="container"><span>Pothrekha · পথরেখা</span><span>সব রিসোর্স ফ্রি আর বৈধ। শেখো, বানাও, এগিয়ে যাও।</span></div></footer>
+</div>
+
+<!-- ================= App ================= -->
+<div id="app" hidden>
+  <header class="topbar gutter">
+    <div class="container">
+      <a class="logo" href="#today" style="color:var(--brand)"><svg><use href="#i-logo"/></svg><span style="color:var(--ink)"><b>Pothrekha</b><small>পথরেখা</small></span></a>
+      <a class="pathpick" href="#paths" id="pathPick" title="পথ বদলাও"><i></i><span id="pathPickName"></span></a>
+      <nav class="tabs" aria-label="পেজ">
+        <a href="#today" data-v="today">আজকের কাজ</a>
+        <a href="#roadmap" data-v="roadmap">রোডম্যাপ</a>
+        <a href="#paths" data-v="paths">সব পথ</a>
+        <a href="#glossary" data-v="glossary">শব্দকোষ</a>
+        <a href="#guide" data-v="guide">গাইড</a>
+      </nav>
+      <div class="userchip"><b id="whoName"></b><button id="logoutBtn" class="linkbtn" type="button">লগআউট</button></div>
+    </div>
+  </header>
+  <main class="gutter">
+    <div class="container">
+      <section class="view" id="v-today">
+        <div class="today">
+          <div id="dayPane"></div>
+          <aside class="rail">
+            <div class="card">
+              <div class="stats">
+                <div><b id="sDays">0</b><span>সেশন শেষ</span></div>
+                <div><b id="sTasks">0%</b><span>কাজ শেষ</span></div>
+                <div><b id="sEta">—</b><span>শেষ হবে</span></div>
+              </div>
+              <div class="bar"><i id="sBar" style="width:0%"></i></div>
+            </div>
+            <div class="card">
+              <div class="calhead"><button class="btn" id="prevM" aria-label="আগের মাস">‹</button><h4 id="mTitle"></h4><button class="btn" id="nextM" aria-label="পরের মাস">›</button></div>
+              <div class="cal" id="cal"></div>
+              <div class="legend"><span><i style="background:var(--ok)"></i>শেষ</span><span><i style="background:var(--pc)"></i>চলমান</span><span><i style="background:var(--sunk)"></i>সামনে</span><span><i style="background:repeating-linear-gradient(135deg,var(--bg) 0 2px,var(--faint) 2px 3px)"></i>ছুটি</span></div>
+            </div>
+            <div class="card settings">
+              <label for="startDate">শুরুর তারিখ<input type="date" id="startDate"></label>
+              <div><div style="font-size:13px;color:var(--muted);margin-bottom:5px">ছুটির দিন (এই দিনে কাজ বসবে না)</div><div class="restdays" id="restDays"></div></div>
+              <div class="sync" id="sync"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" id="v-roadmap" hidden>
+        <div class="pagehead"><div class="eyebrow" id="rmCount"></div><h1 id="rmTitle">পুরো রোডম্যাপ</h1><p>তিনটা স্টেজ, উপর থেকে নিচে ক্রমানুসারে। যেকোনো সেশনে ক্লিক করলে সেটা খুলবে।</p></div>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <section class="view" id="v-paths" hidden>
+        <div class="pagehead"><div class="eyebrow">৫টা ক্যারিয়ার পথ</div><h1>কোন পথে যাবে?</h1><p>যেকোনো সময় পথ বদলাতে পারো, প্রতিটা পথের প্রগ্রেস আলাদা থাকবে। নিশ্চিত না হলে ছোট প্রশ্নোত্তরটা দাও।</p></div>
+        <div><a class="btn primary" href="#quiz">প্রশ্নোত্তর দিয়ে বাছো</a></div>
+        <div class="pgrid" id="pathsGrid"></div>
+      </section>
+
+      <section class="view" id="v-quiz" hidden><div class="quiz" id="quizBox"></div></section>
+
+      <section class="view" id="v-glossary" hidden>
+        <div class="pagehead"><div class="eyebrow">শব্দকোষ</div><h1>কোন শব্দের মানে কী</h1><p id="gSub">এই পথে আসা সব টেকনিক্যাল শব্দ সহজ বাংলায়।</p></div>
+        <input type="search" id="gq" class="gsearch" placeholder="খুঁজো: যেমন API, cookie, model">
+        <div class="glist" id="glist"></div>
+      </section>
+
+      <section class="view" id="v-guide" hidden>
+        <div class="pagehead"><div class="eyebrow">শুরু করার আগে</div><h1>গাইড</h1><p>সাইটটা কীভাবে ব্যবহার করবে, কী কী লাগবে, আর আটকে গেলে কী করবে।</p></div>
+        <div class="guide">
+          <div class="card"><h3>সাইটটা কীভাবে চলে</h3><ul><li>"শুরু করো" চাপলে সেদিন Day 1।</li><li>প্রতিদিন "আজকের কাজ"-এ সেদিনের সেশন আসবে। কাজ শেষ হলে টিক দাও।</li><li>সেশনের সব কাজে টিক দিলে সেটা ✓ হবে, আর পরেরটা ক্যালেন্ডারের পরের তারিখে চলে যাবে।</li><li>কোনো দিন কাজ না করলে কিছু হারাবে না। বাকিগুলো নিজে থেকে সামনে সরে যাবে।</li><li>উপরের রঙিন বাটনে চাপলে পথ বদলানো যায়। প্রতিটা পথের প্রগ্রেস আলাদা থাকে।</li></ul></div>
+          <div class="card"><h3>কতদিন লাগবে, সত্যি কথা</h3><p>প্রতিটা সেশনের উপরে আনুমানিক সময় লেখা আছে, আর ক্যালেন্ডার সেই হিসাবেই কাজ বসায়। প্রতিদিন ২ ঘণ্টা দিলে বেশিরভাগ পথে প্রফেশনাল পর্যায়ে যেতে ৮ থেকে ১৫ মাস লাগে। বাস্তবে পরীক্ষা, ছুটি আর আটকে যাওয়ার দিন আসবে, তাই একটু বেশি লাগাই স্বাভাবিক। নিয়মিত লেগে থাকাটাই আসল।</p></div>
+          <div class="card"><h3>কী কী লাগবে</h3><ul><li>একটা পিসি বা ল্যাপটপ। ৮ GB RAM হলে ভালো, ৪ GB-তেও শুরু করা যায়।</li><li>ইন্টারনেট সংযোগ</li><li>নোট রাখার একটা জায়গা</li><li>দিনে ১.৫ থেকে ২ ঘণ্টা</li></ul><p style="margin-top:8px">সব রিসোর্স ফ্রি। কোথাও টাকা লাগলে সেখানে আগেই পরিষ্কার লেখা আছে।</p></div>
+          <div class="card"><h3>প্রতিটা সেশন কীভাবে পড়বে</h3><ul><li><b>কেন শিখছ</b>: আজকের বিষয় কেন দরকার।</li><li><b>আজকের কাজ</b>: প্রতিটা কাজের নিচে "কী হচ্ছে" ব্যাখ্যা আর সরাসরি লিংক।</li><li><b>শব্দকোষ</b>: আজকের নতুন শব্দগুলোর মানে।</li><li><b>কীভাবে ঠেকানো হয় / ভালো অনুশীলন</b>: কিছু সেশনে থাকে, ইন্টারভিউতে খুব কাজে লাগে।</li></ul></div>
+          <div class="card"><h3>আটকে গেলে কী করবে</h3><ul><li>আগে ২০ মিনিট নিজে চেষ্টা করো, আর যা দেখছ নোটে লিখো।</li><li>error message হুবহু কপি করে গুগল করো।</li><li>কোর্স বা ল্যাবের নিজের সমাধান আর ফোরাম দেখো।</li><li>সমাধান দেখার পর কেন কাজ করল, নিজের ভাষায় নোটে লিখো।</li><li>একদিনে না হলে পরদিন আবার চেষ্টা করো। এটা স্বাভাবিক।</li></ul></div>
+          <div class="card warn"><h3>সাইবার সিকিউরিটির নিয়ম</h3><p>সাইবার পথে শুধু রোডম্যাপে দেওয়া প্র্যাকটিস প্ল্যাটফর্মে, নিজের পিসির ল্যাবে, আর bug bounty প্রোগ্রামের লেখা scope-এর ভেতরে টেস্ট করবে। অনুমতি ছাড়া কারো সাইট বা সিস্টেমে টেস্ট করা অপরাধ।</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="paths/registry.js"></script>
+<script src="paths/cyber-1.js"></script>
+<script src="paths/cyber-2.js"></script>
+<script src="paths/cyber.js"></script>
+<script src="paths/ml.js"></script>
+<script src="paths/ds.js"></script>
+<script src="paths/web.js"></script>
+<script src="paths/devops.js"></script>
+<script src="quiz.js"></script>
+<script>
+/* ---------- Online accounts ----------
+   Supabase-এর Project URL আর publishable key। খালি রাখলে লোকাল মোড (শুধু ওই ব্রাউজারে)। */
+const SUPABASE_URL="https://ifdvjdtaixsstxxibagd.supabase.co";
+const SUPABASE_KEY="sb_publishable_3tGCPx9E3bnYJd7YTlZXXA_or_-5UV3";
+
+/* ---------- Helpers ---------- */
+const $=id=>document.getElementById(id);
+const bnNum=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c);};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d);};
+const todayStr=()=>ymd(new Date());
+const BN_DOW=["রবি","সোম","মঙ্গল","বুধ","বৃহঃ","শুক্র","শনি"];
+const fmtShort=s=>s?parse(s).toLocaleDateString("bn-BD",{day:"numeric",month:"short"}):"—";
+const fmtLong=s=>s?parse(s).toLocaleDateString("bn-BD",{weekday:"long",day:"numeric",month:"long"}):"";
+function el(tag,attrs,...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs||{})){if(v==null||v===false)continue;if(k==="class")e.className=v;else if(k==="html")e.innerHTML=v;else if(k==="style")e.setAttribute("style",v);else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?"":v);}kids.flat().forEach(k=>k!=null&&e.append(k));return e;}
+const icon=(id,cls)=>{const s=document.createElementNS("http://www.w3.org/2000/svg","svg");if(cls)s.setAttribute("class",cls);const u=document.createElementNS("http://www.w3.org/2000/svg","use");u.setAttribute("href","#"+id);s.append(u);return s;};
+let toastT;function toast(m){document.querySelector(".toast")?.remove();const t=el("div",{class:"toast",role:"status"},m);document.body.append(t);clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),4200);}
+const setSync=t=>{$("sync").textContent=t;};
+const lget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d;}catch(e){return d;}};
+const lset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+
+/* ---------- Paths ---------- */
+const PATHS=window.POTHIK.paths;
+const PATH=id=>PATHS.find(p=>p.id===id);
+const STAGE_NAME={1:"বিগিনার",2:"ইন্টারমিডিয়েট",3:"প্রফেশনাল"};
+const countSessions=p=>p.phases.reduce((a,x)=>a+x.days.length,0);
+const countTasks=p=>p.phases.reduce((a,x)=>a+x.days.reduce((b,d)=>b+d.tasks.length,0),0);
+
+/* ---------- Account state ----------
+   acct = {v:2, active:pathId|null, quiz:{answers,ranking}|null, paths:{[id]:{start,rest,done,completedOn}}} */
+const freshState=()=>({start:null,rest:[],done:{},completedOn:{}});
+const freshAcct=()=>({v:2,active:null,quiz:null,paths:{}});
+function normalizeAcct(raw){
+  if(!raw||typeof raw!=="object")return freshAcct();
+  if(raw.v===2)return Object.assign(freshAcct(),raw,{paths:Object.assign({},raw.paths||{})});
+  /* old Hack Log format: one cyber roadmap at the top level */
+  if(raw.start!==undefined||raw.done){return {v:2,active:"cyber",quiz:null,paths:{cyber:Object.assign(freshState(),raw)}};}
+  return freshAcct();
+}
+let acct=freshAcct(),user=null,LS=null;
+let P=null,PHASES=[],DAYS=[],TOTAL_TASKS=1,state=freshState(),GLOSS=null;
+let selected=null,viewMonth=null,peek=false,dbRef=null,saveTimer=null,lastSaved="";
+
+function usePath(id){
+  P=PATH(id)||PATHS[0];acct.active=P.id;
+  if(!acct.paths[P.id])acct.paths[P.id]=freshState();
+  state=Object.assign(freshState(),acct.paths[P.id]);acct.paths[P.id]=state;
+  PHASES=P.phases;DAYS=[];
+  PHASES.forEach((ph,pi)=>ph.days.forEach(d=>DAYS.push(Object.assign({},d,{pi,id:"d"+(DAYS.length+1),n:DAYS.length+1}))));
+  TOTAL_TASKS=DAYS.reduce((a,d)=>a+d.tasks.length,0)||1;GLOSS=null;selected=null;viewMonth=null;peek=false;
+  document.documentElement.style.setProperty("--pc",P.color);
+  $("pathPickName").textContent=P.name;
+  document.querySelector('meta[name="theme-color"]').setAttribute("content",P.color);
+}
+
+/* ---------- Schedule ---------- */
+const isRest=s=>state.rest.includes(parse(s).getDay());
+const nextStudy=s=>{let c=s;for(let i=0;i<8&&isRest(c);i++)c=addDays(c,1);return c;};
+const doneCount=d=>d.tasks.reduce((a,_,i)=>a+(state.done[d.id+"-"+i]?1:0),0);
+const isDone=d=>!!state.completedOn[d.id];
+const currentDay=()=>DAYS.find(d=>!isDone(d))||null;
+function dur(d){
+  const h=(d.h||"").replace(/[০-৯]/g,c=>"০১২৩৪৫৬৭৮৯".indexOf(c)).replace("এক","1").replace("দুই","2");
+  const m=h.match(/[\d.]+/g)||["1"];const n=parseFloat(m[m.length-1])||1;
+  if(/সপ্তাহ/.test(h))return Math.round(n*7);
+  if(/দিন/.test(h))return Math.max(1,Math.round(n));
+  return 1;
+}
+let SPANS={};
+function schedule(){
+  const t=todayStr(),map={};SPANS={};if(!state.start)return map;
+  let cursor=nextStudy(state.start>t?state.start:t);
+  const doneToday=Object.values(state.completedOn).includes(t);let first=true;
+  for(const d of DAYS){
+    if(isDone(d)){map[d.id]=state.completedOn[d.id];SPANS[d.id]=[map[d.id]];continue;}
+    if(first&&doneToday&&cursor===t&&doneCount(d)===0)cursor=nextStudy(addDays(t,1));
+    first=false;map[d.id]=cursor;const span=[cursor];
+    for(let k=1;k<dur(d);k++){cursor=nextStudy(addDays(cursor,1));span.push(cursor);}
+    SPANS[d.id]=span;cursor=nextStudy(addDays(cursor,1));
+  }
+  return map;
+}
+
+/* ---------- Routing ---------- */
+const VIEWS=["today","roadmap","paths","quiz","glossary","guide"];
+function route(){
+  if(!user)return;
+  const h=location.hash.slice(1);
+  let v=VIEWS.includes(h)?h:"today";
+  const m=/^day-(\d+)$/.exec(h);if(m&&P&&DAYS[+m[1]-1]){selected=DAYS[+m[1]-1].id;peek=true;viewMonth=null;v="today";}
+  if(!acct.active&&(v==="today"||v==="roadmap"||v==="glossary"))v=acct.quiz?"paths":"quiz";
+  VIEWS.forEach(x=>{$("v-"+x).hidden=x!==v;});
+  document.querySelectorAll(".tabs a").forEach(a=>a.setAttribute("aria-current",a.dataset.v===v||(v==="quiz"&&a.dataset.v==="paths")?"page":"false"));
+  $("pathPick").hidden=!acct.active;
+  if(v==="quiz")renderQuiz();
+  render();
+}
+window.addEventListener("hashchange",()=>{route();window.scrollTo(0,0);});
+
+function render(){
+  if(!user)return;
+  if(!$("v-paths").hidden)renderPaths();
+  if(!P)return;
+  const sched=schedule(),cur=currentDay();
+  if(!selected||!DAYS.find(d=>d.id===selected))selected=cur?cur.id:DAYS[DAYS.length-1].id;
+  const dd=DAYS.filter(isDone).length,dt=Object.keys(state.done).filter(k=>state.done[k]).length,pct=Math.round(dt/TOTAL_TASKS*100);
+  $("sDays").textContent=bnNum(dd)+"/"+bnNum(DAYS.length);$("sTasks").textContent=bnNum(pct)+"%";$("sBar").style.width=pct+"%";
+  const last=SPANS[DAYS[DAYS.length-1].id]||[];
+  $("sEta").textContent=state.start&&last.length?parse(last[last.length-1]).toLocaleDateString("bn-BD",{month:"short",year:"numeric"}):"—";
+  if(!$("v-today").hidden){if(!state.start&&!peek)renderWelcome();else renderDay(sched,cur);renderCal(sched,cur);renderSettings();}
+  if(!$("v-roadmap").hidden)renderRoadmap(sched,cur);
+  if(!$("v-glossary").hidden)renderGlossary();
+}
+
+/* ---------- Today ---------- */
+function startOn(s){peek=false;state.start=s;state.done={};state.completedOn={};selected=null;viewMonth=null;commit();toast("শুরু হলো! Day 1: "+DAYS[0].t+" · "+fmtShort(nextStudy(s)));}
+function renderWelcome(){
+  const inp=el("input",{type:"date",id:"welcomeDate",value:todayStr()});
+  $("dayPane").replaceChildren(el("div",{class:"sheet welcome"},
+    el("div",{class:"eyebrow"},P.short+" · এখনো শুরু হয়নি"),
+    el("h1",{},P.name+": যেদিন তুমি রেডি, সেদিন Day 1"),
+    el("p",{},P.tagline+" কিছু না জানলেও সমস্যা নেই। প্রথম দিকের সেশনগুলো একদম বেসিক থেকে শুরু, তারপর ধাপে ধাপে প্রফেশনাল পর্যায়ে।"),
+    el("div",{class:"steps"},
+      el("div",{class:"step"},el("span",{class:"mono"},"STAGE 1"),el("b",{},STAGE_NAME[1]),el("span",{},P.stages[1])),
+      el("div",{class:"step"},el("span",{class:"mono"},"STAGE 2"),el("b",{},STAGE_NAME[2]),el("span",{},P.stages[2])),
+      el("div",{class:"step"},el("span",{class:"mono"},"STAGE 3"),el("b",{},STAGE_NAME[3]),el("span",{},P.stages[3]))),
+    el("div",{class:"startrow"},
+      el("button",{class:"btn path",onclick:()=>startOn(todayStr())},"আজ থেকে শুরু করো"),
+      el("span",{style:"color:var(--muted);font-size:14px"},"অথবা"),inp,
+      el("button",{class:"btn",onclick:()=>{if(inp.value)startOn(inp.value);}},"এই তারিখ থেকে")),
+    el("p",{style:"margin-top:18px;font-size:14px"},el("a",{href:"#day-1"},"Day 1-এ কী আছে আগে দেখে নাও →"))));
+}
+function renderDay(sched,cur){
+  const d=DAYS.find(x=>x.id===selected),ph=PHASES[d.pi],date=sched[d.id],t=todayStr();
+  const dc=doneCount(d),pct=dc/d.tasks.length,C=2*Math.PI*30;
+  let pill;
+  if(isDone(d))pill=el("span",{class:"pill done"},"✓ শেষ · "+fmtShort(state.completedOn[d.id]));
+  else if(cur&&cur.id===d.id)pill=el("span",{class:"pill today"},!state.start?"শুরু করোনি":date===t?"আজকের কাজ":"পরের কাজ · "+fmtShort(date));
+  else pill=el("span",{class:"pill"},state.start?"নির্ধারিত · "+fmtShort(date):"শুরু করোনি");
+  const ring=el("div",{class:"ring",html:`<svg viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="var(--sunk)" stroke-width="7"/><circle cx="36" cy="36" r="30" fill="none" stroke="var(--pc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg>`},el("b",{},dc+"/"+d.tasks.length));
+  const list=el("ul",{class:"tasks"});
+  d.tasks.forEach((tk,i)=>{
+    const key=d.id+"-"+i,on=!!state.done[key];
+    const body=el("div",{style:"min-width:0"},el("span",{class:"tid"},"D"+d.n+"."+(i+1)),el("span",{class:"tt",html:tk[0]}));
+    if(tk[2])body.append(el("p",{class:"tnote"},el("b",{},"কী হচ্ছে: "),el("span",{html:tk[2]})));
+    if(tk[1]){body.append(el("div",{},el("a",{class:"go",href:tk[1],target:"_blank",rel:"noopener"},icon("i-ext"),tk[1].replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))));}
+    list.append(el("li",{class:"task"+(on?" checked":"")},el("button",{class:"cb",type:"button","aria-pressed":String(on),"aria-label":"টিক দাও: কাজ "+(i+1),onclick:()=>toggle(d,i)},icon("i-check")),body));
+  });
+  const idx=DAYS.indexOf(d);
+  const blocks=[
+    el("div",{class:"dayhero"},
+      el("div",{},el("div",{class:"eyebrow"},"Day "+d.n+" · Stage "+(ph.s||1)+" "+STAGE_NAME[ph.s||1]+" · "+ph.t),el("h1",{},d.t),el("p",{class:"goal"},d.g),
+        el("div",{class:"meta"},pill,el("span",{class:"pill"},"⏱ "+d.h),state.start&&date?el("span",{class:"pill"},fmtLong(date)):null)),ring),
+    el("div",{class:"block"},el("h3",{},icon("i-bulb"),"কেন শিখছ"),el("p",{class:"why"},d.why)),
+    el("div",{class:"block"},el("h3",{},icon("i-list"),"আজকের কাজ"),list)];
+  if(d.terms&&d.terms.length)blocks.push(el("div",{class:"block"},el("h3",{},icon("i-book"),"আজকের শব্দকোষ"),el("div",{class:"terms"},d.terms.map(x=>el("div",{class:"term"},el("b",{},x[0]),el("span",{},x[1]))))));
+  if(d.fix)blocks.push(el("div",{class:"block"},el("h3",{},icon("i-shield"),P.id==="cyber"?"কীভাবে ঠেকানো হয়":"ভালো অনুশীলন"),el("p",{class:"fix"},d.fix)));
+  blocks.push(el("div",{class:"dayfoot"},
+    el("div",{style:"display:flex;gap:8px"},
+      el("button",{class:"btn",disabled:idx===0,onclick:()=>{selected=DAYS[idx-1].id;peek=true;viewMonth=null;render();window.scrollTo({top:0});}},"‹ আগের"),
+      el("button",{class:"btn",disabled:idx===DAYS.length-1,onclick:()=>{selected=DAYS[idx+1].id;peek=true;viewMonth=null;render();window.scrollTo({top:0});}},"পরের ›")),
+    !state.start?el("button",{class:"btn path",onclick:()=>{peek=false;render();}},"শুরু করার পেজে যাও"):
+    cur&&cur.id!==d.id?el("button",{class:"btn path",onclick:()=>{selected=cur.id;viewMonth=null;render();window.scrollTo({top:0});}},"চলমান সেশনে যাও"):null));
+  $("dayPane").replaceChildren(el("article",{class:"sheet"},blocks));
+}
+function renderCal(sched,cur){
+  const t=todayStr();
+  if(!viewMonth)viewMonth=(sched[selected]||t).slice(0,7);
+  const [y,m]=viewMonth.split("-").map(Number),first=new Date(y,m-1,1);
+  $("mTitle").textContent=first.toLocaleDateString("bn-BD",{month:"long",year:"numeric"});
+  const by={};for(const d of DAYS){(SPANS[d.id]||[]).forEach(s=>{(by[s]=by[s]||[]).push(d);});}
+  const cal=$("cal");cal.replaceChildren(...BN_DOW.map(w=>el("div",{class:"dow"},w)));
+  const sc=new Date(y,m-1,1-first.getDay());
+  for(let i=0;i<42;i++){
+    const dt=new Date(sc);dt.setDate(sc.getDate()+i);const s=ymd(dt);
+    if(i>=35&&dt.getMonth()!==m-1)break;
+    const ds=by[s]||[],cls=["cell"];
+    if(dt.getMonth()!==m-1)cls.push("out");if(isRest(s)&&!ds.length)cls.push("rest");if(s===t)cls.push("isToday");if(ds.some(d=>d.id===selected))cls.push("sel");
+    const c=el(ds.length?"button":"div",{class:cls.join(" "),type:ds.length?"button":null},el("span",{class:"n"},bnNum(dt.getDate())));
+    if(ds.length){const d=ds[ds.length-1];c.append(el("span",{class:"d"+(isDone(d)?" done":cur&&cur.id===d.id?" cur":"")},"D"+d.n));c.setAttribute("aria-label",fmtLong(s)+": Day "+ds.map(x=>x.n).join(", "));c.addEventListener("click",()=>{selected=d.id;peek=true;render();});}
+    cal.append(c);
+  }
+}
+function renderSettings(){
+  const sd=$("startDate");if(document.activeElement!==sd)sd.value=state.start||"";
+  $("restDays").replaceChildren(...BN_DOW.map((w,i)=>el("button",{type:"button","aria-pressed":String(state.rest.includes(i)),onclick:()=>{
+    state.rest=state.rest.includes(i)?state.rest.filter(x=>x!==i):[...state.rest,i];if(state.rest.length>=7)state.rest=state.rest.filter(x=>x!==i);viewMonth=null;commit();}},w)));
+}
+
+/* ---------- Roadmap ---------- */
+function renderRoadmap(sched,cur){
+  $("rmTitle").textContent=P.name;
+  $("rmCount").textContent="৩ স্টেজ · "+bnNum(PHASES.length)+" ফেজ · "+bnNum(DAYS.length)+" সেশন";
+  let lastStage=0;
+  $("timeline").replaceChildren(...PHASES.flatMap((ph,pi)=>{
+    const ds=DAYS.filter(d=>d.pi===pi),dn=ds.filter(isDone).length,out=[],st=ph.s||1;
+    if(st!==lastStage){lastStage=st;const sd=DAYS.filter(d=>(PHASES[d.pi].s||1)===st);out.push(el("div",{class:"stagehead"},el("span",{class:"mono"},"STAGE "+st),el("h2",{},STAGE_NAME[st]),el("p",{},P.stages[st]+" "+bnNum(sd.filter(isDone).length)+"/"+bnNum(sd.length)+" সেশন শেষ।")));}
+    out.push(el("div",{class:"phase"},
+      el("div",{class:"node"},el("b",{},ph.k),el("i",{})),
+      el("div",{class:"body"},
+        el("div",{class:"ph"},el("h2",{},ph.t),el("span",{class:"mono",style:"font-size:12.5px;color:var(--muted)"},dn===ds.length?"✓ সম্পূর্ণ":bnNum(dn)+"/"+bnNum(ds.length)+" সেশন")),
+        el("p",{class:"desc"},ph.d),
+        el("div",{class:"pbar"},el("i",{style:"width:"+(dn/ds.length*100)+"%"})),
+        el("div",{class:"daygrid"},ds.map(d=>{
+          const s=isDone(d)?" done":cur&&cur.id===d.id?" cur":"";
+          return el("a",{class:"dl"+s,href:"#day-"+d.n},
+            el("div",{class:"top"},el("span",{},"Day "+d.n),el("span",{},isDone(d)?"✓ "+fmtShort(state.completedOn[d.id]):state.start?fmtShort(sched[d.id]):d.h)),
+            el("b",{},d.t),el("small",{},doneCount(d)+"/"+d.tasks.length+" কাজ · "+d.g));
+        })))));
+    return out;
+  }));
+}
+
+/* ---------- Path cards ---------- */
+function pathProgress(p){
+  const st=acct.paths[p.id];if(!st)return null;
+  const done=Object.keys(st.done||{}).filter(k=>st.done[k]).length;
+  return {started:!!st.start,pct:Math.round(done/countTasks(p)*100),sessions:Object.keys(st.completedOn||{}).length};
+}
+function pathCard(p,mode){
+  const pr=user?pathProgress(p):null,isActive=user&&acct.active===p.id;
+  const actions=el("div",{class:"actions"});
+  if(mode==="app"){
+    if(isActive)actions.append(el("a",{class:"btn",href:"#today",style:"border-color:"+p.color},"এখন এই পথে আছ →"));
+    else actions.append(el("button",{class:"btn primary",style:"background:"+p.color+";border-color:"+p.color+";color:#fff",onclick:()=>choosePath(p.id)},pr&&pr.started?"এই পথে ফিরে যাও":"এই পথ বেছে নাও"));
+    actions.append(el("a",{class:"btn",href:"#",onclick:e=>{e.preventDefault();previewPath(p.id);}},"রোডম্যাপ দেখো"));
+  }
+  return el("article",{class:"pcard"+(isActive?" active":""),style:"--c:"+p.color},
+    el("div",{class:"ph"},el("span",{class:"glyph"},icon("g-"+p.id)),el("div",{},el("h3",{},p.name),el("div",{class:"en"},p.short.toUpperCase()+(p.brand?" · "+p.brand.toUpperCase():"")))),
+    el("p",{},p.tagline),
+    el("p",{style:"font-size:13.5px"},el("b",{style:"color:var(--ink)"},"কার জন্য: "),p.forWho),
+    el("div",{class:"jobs"},p.jobs.map(j=>el("span",{},j))),
+    el("div",{class:"pmeta"},el("span",{},bnNum(countSessions(p))+" সেশন"),el("span",{},bnNum(countTasks(p))+" কাজ"),el("span",{},p.time)),
+    pr&&pr.started?el("div",{},el("div",{class:"pbar"},el("i",{style:"width:"+pr.pct+"%"})),el("div",{class:"sync",style:"margin-top:4px"},bnNum(pr.pct)+"% কাজ শেষ")):null,
+    mode==="app"?actions:null);
+}
+function renderPaths(){$("pathsGrid").replaceChildren(...PATHS.map(p=>pathCard(p,"app")));}
+function choosePath(id){usePath(id);commit();toast(PATH(id).name+" পথ বেছে নেওয়া হয়েছে");location.hash="today";route();}
+function previewPath(id){usePath(id);commit();location.hash="roadmap";route();}
+
+/* ---------- Quiz ---------- */
+let qState={i:0,answers:{}};
+function renderQuiz(){
+  const Q=window.QUIZ,box=$("quizBox");
+  if(qState.i>=Q.length)return renderResult();
+  const q=Q[qState.i],picked=qState.answers[q.id];
+  const prog=el("div",{class:"qprog"},Q.map((_,j)=>el("i",{class:j<=qState.i?"on":""})));
+  const opts=el("div",{class:"opts"},q.options.map((o,j)=>el("button",{type:"button",class:"opt","aria-pressed":String(picked===j),onclick:()=>{qState.answers[q.id]=j;setTimeout(()=>{qState.i++;renderQuiz();window.scrollTo({top:0,behavior:"smooth"});},140);renderQuiz();}},el("span",{class:"k"},"ABCDE"[j]),el("span",{},o.t))));
+  box.replaceChildren(prog,el("div",{class:"qcard"},
+    el("div",{class:"eyebrow"},"প্রশ্ন "+bnNum(qState.i+1)+" / "+bnNum(Q.length)),
+    el("h2",{},q.q),q.hint?el("p",{style:"margin:-8px 0 16px;color:var(--muted);font-size:14px"},q.hint):null,opts,
+    el("div",{class:"qnav"},
+      el("button",{class:"btn",disabled:qState.i===0,onclick:()=>{qState.i--;renderQuiz();}},"‹ আগের প্রশ্ন"),
+      el("a",{class:"btn",href:"#paths"},"প্রশ্ন বাদ দিয়ে নিজে বাছো"))));
+}
+function scoreQuiz(answers){
+  const sc={},why={};PATHS.forEach(p=>{sc[p.id]=0;why[p.id]=[];});
+  window.QUIZ.forEach(q=>{const j=answers[q.id];if(j==null)return;const o=q.options[j];
+    for(const [id,w] of Object.entries(o.w||{})){if(sc[id]==null)continue;sc[id]+=w;if(w>=2)why[id].push(o.t);}});
+  const max=Math.max(...window.QUIZ.map(q=>Math.max(...q.options.map(o=>Math.max(0,...Object.values(o.w||{0:0}))))))*window.QUIZ.filter(q=>q.options.some(o=>o.w)).length;
+  return PATHS.map(p=>({id:p.id,score:sc[p.id],pct:Math.max(5,Math.min(98,Math.round(sc[p.id]/max*100))),why:why[p.id]})).sort((a,b)=>b.score-a.score);
+}
+function renderResult(){
+  const r=scoreQuiz(qState.answers);acct.quiz={answers:qState.answers,ranking:r.map(x=>x.id),at:todayStr()};commit();
+  $("quizBox").replaceChildren(
+    el("div",{class:"pagehead",style:"margin-bottom:18px"},el("div",{class:"eyebrow"},"তোমার ফলাফল"),el("h1",{},"তোমার জন্য সবচেয়ে মানানসই পথ"),el("p",{},"শতাংশটা দেখায় তোমার উত্তরের সাথে কতটা মিলছে। এটা শুধু একটা দিকনির্দেশনা। যেকোনো পথ বেছে নিতে পারো, পরে বদলাতেও পারবে।")),
+    el("div",{class:"result"},r.map((x,k)=>{const p=PATH(x.id);return el("div",{class:"rrow"+(k===0?" top":""),style:"--c:"+p.color},
+      el("div",{class:"pct"},bnNum(x.pct)+"%"),
+      el("div",{style:"min-width:0"},el("h3",{},(k===0?"সেরা মিল: ":"")+p.name),el("p",{},p.tagline),x.why.length?el("p",{class:"why"},el("b",{style:"color:var(--ink)"},"কেন মিলছে: "),x.why.slice(0,2).join(" · ")):null),
+      el("button",{class:"btn primary",style:"background:"+p.color+";border-color:"+p.color+";color:#fff",onclick:()=>choosePath(p.id)},"এই পথে শুরু করো"));})),
+    el("div",{style:"display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"},el("button",{class:"btn",onclick:()=>{qState={i:0,answers:{}};renderQuiz();}},"আবার প্রশ্নোত্তর দাও"),el("a",{class:"btn",href:"#paths"},"সব পথ বিস্তারিত দেখো")));
+}
+
+/* ---------- Glossary ---------- */
+function renderGlossary(){
+  $("gSub").textContent=P.name+" পথে আসা সব টেকনিক্যাল শব্দ সহজ বাংলায়। প্রতিটার পাশে দেখাবে কোন সেশনে শব্দটা প্রথম আসে।";
+  if(!GLOSS){const m=new Map();DAYS.forEach(d=>(d.terms||[]).forEach(([a,b])=>{if(!m.has(a.toLowerCase()))m.set(a.toLowerCase(),{a,b,n:d.n});}));GLOSS=[...m.values()].sort((x,y)=>x.a.localeCompare(y.a,"en"));}
+  const q=$("gq").value.trim().toLowerCase();
+  const items=GLOSS.filter(g=>!q||g.a.toLowerCase().includes(q)||g.b.toLowerCase().includes(q));
+  $("glist").replaceChildren(...(items.length?items.map(g=>el("div",{class:"gitem"},el("b",{},g.a),el("p",{},g.b),el("button",{type:"button",onclick:()=>{location.hash="day-"+g.n;}},"Day "+g.n+" →"))):[el("p",{style:"color:var(--muted)"},"কিছু পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজো।")]));
+}
+$("gq").addEventListener("input",renderGlossary);
+
+/* ---------- Actions & sync ---------- */
+function toggle(d,i){
+  const key=d.id+"-"+i;
+  if(!state.start)state.start=todayStr();
+  if(state.done[key])delete state.done[key];else state.done[key]=true;
+  const all=doneCount(d)===d.tasks.length;
+  if(all&&!isDone(d)){
+    state.completedOn[d.id]=todayStr();const nx=currentDay();
+    if(nx){const sc=schedule();toast("Day "+d.n+" শেষ ✓ পরের: "+nx.t+" ("+fmtShort(sc[nx.id])+")");selected=nx.id;viewMonth=null;peek=false;setTimeout(()=>window.scrollTo({top:0,behavior:"smooth"}),50);}
+    else toast("পুরো পথ শেষ! তুমি এখন প্রফেশনাল পর্যায়ে। নিয়মিত প্র্যাকটিস চালিয়ে যাও।");
+  }else if(!all&&isDone(d))delete state.completedOn[d.id];
+  commit();
+}
+function commit(){if(LS)lset(LS,acct);render();if(dbRef){clearTimeout(saveTimer);saveTimer=setTimeout(saveRemote,700);}}
+let saving=false,pending=false;
+async function saveRemote(){
+  if(saving){pending=true;return;}const body=JSON.stringify(acct);if(body===lastSaved)return;saving=true;
+  try{await dbRef.set(JSON.parse(body));lastSaved=body;setSync("অনলাইনে সেভ হয়েছে · যেকোনো ডিভাইস থেকে লগইন করে দেখতে পারবে");}
+  catch(e){setSync("অনলাইনে সেভ হয়নি, এই ব্রাউজারে সেভ আছে");}
+  saving=false;if(pending){pending=false;saveRemote();}
+}
+$("startDate").addEventListener("change",e=>{if(e.target.value){state.start=e.target.value;peek=false;viewMonth=null;commit();}});
+$("prevM").addEventListener("click",()=>{const[y,m]=viewMonth.split("-").map(Number);const d=new Date(y,m-2,1);viewMonth=d.getFullYear()+"-"+pad(d.getMonth()+1);render();});
+$("nextM").addEventListener("click",()=>{const[y,m]=viewMonth.split("-").map(Number);const d=new Date(y,m,1);viewMonth=d.getFullYear()+"-"+pad(d.getMonth()+1);render();});
+
+/* ---------- Accounts ---------- */
+const ONLINE=!!(SUPABASE_URL&&SUPABASE_KEY);
+const USER_RE=/^[a-z0-9_]{3,20}$/;
+let authMode="signup",token=null;
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");}
+async function rpc(fn,args){
+  let r;
+  try{r=await fetch(SUPABASE_URL.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)});}
+  catch(e){throw new Error("network");}
+  const txt=await r.text();let j=null;try{j=txt?JSON.parse(txt):null;}catch(e){}
+  if(!r.ok)throw new Error((j&&j.message)||("http_"+r.status));
+  return j;
+}
+const ERR={username_taken:"এই ইউজারনেম আগেই নেওয়া। অন্যটা দাও, বা লগইন ট্যাবে গিয়ে লগইন করো।",invalid_login:"ইউজারনেম বা পাসওয়ার্ড ভুল।",bad_username:"ইউজারনেম ৩-২০ অক্ষরের হবে। শুধু ছোট হাতের ইংরেজি অক্ষর, সংখ্যা আর _ চলবে।",bad_password:"পাসওয়ার্ড কমপক্ষে ৬ অক্ষর হতে হবে।",network:"ইন্টারনেট কানেকশন পাওয়া যাচ্ছে না। নেট চেক করে আবার চেষ্টা করো।"};
+const errText=e=>ERR[e.message]||"সার্ভারে সমস্যা হয়েছে, একটু পরে আবার চেষ্টা করো।";
+function authMsg(t){$("authMsg").textContent=t;}
+function setTab(m){authMode=m;$("tabLogin").setAttribute("aria-selected",String(m==="login"));$("tabSignup").setAttribute("aria-selected",String(m==="signup"));$("authBtn").textContent=m==="login"?"লগইন":"অ্যাকাউন্ট খোলো";$("authTitle").textContent=m==="login"?"আবার স্বাগতম":"শুরু করো";$("uPass").setAttribute("autocomplete",m==="login"?"current-password":"new-password");authMsg("");}
+$("tabLogin").onclick=()=>setTab("login");$("tabSignup").onclick=()=>setTab("signup");
+$("modeNote").textContent=ONLINE?"একই ইউজারনেম আর পাসওয়ার্ড দিয়ে যেকোনো ডিভাইস থেকে নিজের প্রগ্রেস দেখতে পারবে। Hack Log-এর পুরনো অ্যাকাউন্টও এখানে কাজ করবে।":"এই ব্রাউজারে অ্যাকাউন্ট আর প্রগ্রেস সেভ থাকে।";
+
+function showLanding(){$("landing").hidden=false;$("app").hidden=true;renderLanding();}
+function renderLanding(){
+  $("heroChips").replaceChildren(...PATHS.map(p=>el("span",{class:"pchip",style:"--c:"+p.color},el("i",{}),p.name)));
+  $("stSessions").textContent=bnNum(PATHS.reduce((a,p)=>a+countSessions(p),0));
+  $("stTasks").textContent=bnNum(PATHS.reduce((a,p)=>a+countTasks(p),0));
+  $("previewGrid").replaceChildren(...PATHS.map(p=>pathCard(p,"landing")));
+}
+function enterApp(username,raw){
+  user=username;LS="pothrekha-v1:"+username;
+  acct=normalizeAcct(raw!=null?raw:lget(LS,null));
+  lset(LS,acct);lastSaved=ONLINE?JSON.stringify(raw):""; /* what the server holds now */
+  P=null;if(acct.active)usePath(acct.active);
+  /* arriving from the old Hack Log link: open the cyber path */
+  if(new URLSearchParams(location.search).get("path")==="cyber"&&!acct.active){usePath("cyber");}
+  $("whoName").textContent=username;$("landing").hidden=true;$("app").hidden=false;
+  if(ONLINE){
+    dbRef={set:obj=>rpc("hl_save",{p_token:token,p_state:obj}).catch(e=>{if(e.message==="invalid_session")forceLogout();throw e;})};
+    setSync("অনলাইনে সেভ হচ্ছে · যেকোনো ডিভাইস থেকে লগইন করে দেখতে পারবে");
+    if(lastSaved!==JSON.stringify(acct))saveRemote();
+  }else{dbRef=null;setSync("এই ব্রাউজারে সেভ হচ্ছে");}
+  if(!location.hash||location.hash==="#")location.hash=acct.active?"today":"quiz";
+  route();
+}
+function forceLogout(){token=null;lset("pothrekha-token",null);user=null;LS=null;dbRef=null;acct=freshAcct();P=null;showLanding();setTab("login");authMsg("সেশন শেষ হয়ে গেছে, আবার লগইন করো।");}
+
+$("authForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const u=$("uName").value.trim().toLowerCase(),p=$("uPass").value;
+  if(!USER_RE.test(u))return authMsg(ERR.bad_username);
+  if(p.length<6)return authMsg(ERR.bad_password);
+  $("authBtn").disabled=true;authMsg(ONLINE?"অপেক্ষা করো…":"");
+  try{
+    if(ONLINE){
+      const res=authMode==="signup"?await rpc("hl_signup",{p_username:u,p_password:p,p_state:freshAcct()}):await rpc("hl_login",{p_username:u,p_password:p});
+      token=res.token;lset("pothrekha-token",token);authMsg("");
+      enterApp(res.username,res.state);
+    }else{
+      const users=lget("pothrekha-users",{});
+      if(authMode==="signup"){
+        if(users[u])return authMsg(ERR.username_taken);
+        const salt=crypto.getRandomValues(new Uint32Array(4)).join("-");users[u]={salt,hash:await sha(salt+p)};lset("pothrekha-users",users);
+      }else if(!users[u]||users[u].hash!==await sha(users[u].salt+p))return authMsg(ERR.invalid_login);
+      lset("pothrekha-session",u);enterApp(u,null);
+    }
+    $("uPass").value="";
+  }catch(err){authMsg(errText(err));}
+  finally{$("authBtn").disabled=false;}
+});
+$("logoutBtn").addEventListener("click",async()=>{
+  clearTimeout(saveTimer);
+  if(ONLINE){try{if(dbRef)await saveRemote();if(token)await rpc("hl_logout",{p_token:token});}catch(e){}token=null;lset("pothrekha-token",null);}
+  else lset("pothrekha-session",null);
+  user=null;LS=null;dbRef=null;acct=freshAcct();P=null;history.replaceState(null,"",location.pathname);showLanding();setTab("login");window.scrollTo(0,0);
+});
+(async()=>{
+  if(ONLINE){
+    const t=lget("pothrekha-token",null);
+    if(t){token=t;
+      try{const res=await rpc("hl_get",{p_token:t});return enterApp(res.username,res.state);}
+      catch(e){if(e.message==="invalid_session"){token=null;lset("pothrekha-token",null);}else{showLanding();return authMsg(errText(e));}}
+    }
+  }else{const u=lget("pothrekha-session",null);if(u&&lget("pothrekha-users",{})[u])return enterApp(u,null);}
+  showLanding();
+  if(new URLSearchParams(location.search).get("path")==="cyber"){setTab("login");authMsg("");$("modeNote").textContent="Hack Log এখন Pothrekha-র অংশ। আগের ইউজারনেম আর পাসওয়ার্ড দিয়েই লগইন করো, সাইবারের প্রগ্রেস এখানে চলে আসবে।";}
+})();
+</script>
+</body>
+</html>
