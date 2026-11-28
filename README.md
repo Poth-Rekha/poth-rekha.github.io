@@ -18,6 +18,8 @@
 2. **Pick a path and press Start.** That day becomes Day 1, and each session's estimated time places it on a calendar.
 3. **Tick off tasks each day.** Every task has a plain-Bangla "what's happening" note and a link to a free, official resource. If you skip a day, the rest of your sessions move forward.
 
+Every path starts with an optional **"Before you begin"** phase for people who are completely new to computers: computer basics, typing, how to learn on your own, technical English and CS50. Every session has a **"Learn by video"** section, with free full-length courses that play inside the site and one-click YouTube searches in Bangla and English. All resources are free.
+
 Every path has three stages (Beginner → Intermediate → Professional), a glossary of terms, and a guide. You can switch paths at any time, and each path keeps its own progress. Accounts use only a username and password and work on any device.
 
 ## Project structure
@@ -25,12 +27,14 @@ Every path has three stages (Beginner → Intermediate → Professional), a glos
 ```
 index.html        the app: landing page, quiz, today view, roadmap, paths, glossary, guide
 quiz.js           quiz questions and how each answer scores the paths
+videos.js         free video courses matched to each phase
 paths/            one file per career path (content only)
   registry.js     path registry
   cyber-1.js      cyber security, stage 1
   cyber-2.js      cyber security, stages 2–3
   cyber.js        cyber security path details
   ml.js  ds.js  web.js  devops.js
+  foundation.js   optional "Before you begin" phase added to every path
 schema.sql        database for accounts and progress (Supabase)
 ```
 
