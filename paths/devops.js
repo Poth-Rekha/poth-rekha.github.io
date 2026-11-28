@@ -1,6 +1,6 @@
 /* Cloud & DevOps path */
 POTHIK.add({
-id:"devops",name:"ক্লাউড ও DevOps",short:"Cloud / DevOps",color:"#178C9C",
+id:"devops",name:"ক্লাউড ও DevOps",short:"Cloud / DevOps",color:"#0F7C86",
 tagline:"লাখো মানুষের অ্যাপ যেন সবসময় দ্রুত আর নিরাপদে চলে, সেই সিস্টেম বানানো আর চালানো।",
 forWho:"যারা সিস্টেম কীভাবে একসাথে চলে সেটা বুঝতে ভালোবাসে, বারবারের কাজ অটোমেট করতে পছন্দ করে, আর কিছু ভেঙে গেলে শান্ত মাথায় খুঁজে ঠিক করতে পারে।",
 jobs:["DevOps Engineer","Cloud Engineer","Site Reliability Engineer (SRE)","Platform Engineer","Cloud Support Engineer"],

@@ -1,6 +1,6 @@
 /* Data Science & Analytics path */
 POTHIK.add({
-id:"ds",name:"ডেটা সায়েন্স ও অ্যানালিটিক্স",short:"Data Science",color:"#1F8A70",
+id:"ds",name:"ডেটা সায়েন্স ও অ্যানালিটিক্স",short:"Data Science",color:"#2F7D5B",
 tagline:"ডেটা থেকে প্রশ্নের উত্তর, প্যাটার্ন আর ব্যবসার সিদ্ধান্ত বের করা।",
 forWho:"যারা সংখ্যা আর প্যাটার্ন খুঁজতে পছন্দ করে, প্রশ্ন করতে ভালোবাসে, আর ফলাফলটা অন্যদের সহজ করে বোঝাতে পারে।",
 jobs:["Data Analyst","Business Intelligence Analyst","Data Scientist","Analytics Engineer","Product Analyst"],

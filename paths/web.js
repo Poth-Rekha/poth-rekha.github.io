@@ -1,6 +1,6 @@
 /* Web Development path */
 POTHIK.add({
-id:"web",name:"ওয়েব ডেভেলপমেন্ট",short:"Web Development",color:"#2E6FD0",
+id:"web",name:"ওয়েব ডেভেলপমেন্ট",short:"Web Development",color:"#2563C9",
 tagline:"মানুষ যেসব ওয়েবসাইট আর অ্যাপ সরাসরি দেখে আর ব্যবহার করে, সেগুলো বানানো।",
 forWho:"যারা নিজের হাতে বানানো জিনিস সাথে সাথে চোখের সামনে দেখতে ভালোবাসে, ডিজাইন আর লজিক দুটোই উপভোগ করে, আর দ্রুত ফ্রিল্যান্সিং বা চাকরি শুরু করতে চায়।",
 jobs:["Frontend Developer","Backend Developer","Full-stack Developer","Freelance Web Developer","Product Engineer"],

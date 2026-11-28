@@ -1,6 +1,6 @@
 /* AI / Machine Learning Engineer path */
 POTHIK.add({
-id:"ml",name:"AI ও মেশিন লার্নিং",short:"AI / ML",color:"#7C5CD6",
+id:"ml",name:"AI ও মেশিন লার্নিং",short:"AI / ML",color:"#5B4FD1",
 tagline:"এমন সিস্টেম বানানো যা ডেটা থেকে নিজে শেখে: ছবি চেনা, ভাষা বোঝা, অনুমান করা।",
 forWho:"যারা অঙ্ক আর প্রোগ্রামিং দুটোই উপভোগ করে, নতুন গবেষণা পড়তে ভালোবাসে, আর ChatGPT-র মতো জিনিস কীভাবে কাজ করে সেটা ভেতর থেকে জানতে চায়।",
 jobs:["Machine Learning Engineer","AI Engineer (LLM apps)","Computer Vision Engineer","NLP Engineer","ML Researcher"],

@@ -1,6 +1,6 @@
 /* Cyber security path: wraps the Hack Log content (cyber-1.js + cyber-2.js). */
 POTHIK.add({
-  id:"cyber",name:"সাইবার সিকিউরিটি",short:"Cyber Security",brand:"Hack Log",color:"#C2560C",
+  id:"cyber",name:"সাইবার সিকিউরিটি",short:"Cyber Security",brand:"Hack Log",color:"#C8433A",
   tagline:"ওয়েবসাইট, নেটওয়ার্ক আর সফটওয়্যারের দুর্বলতা খুঁজে বের করা, আর সেগুলো ঠেকানো।",
   forWho:"যারা ধাঁধা ভালোবাসে, কোনো জিনিস কীভাবে কাজ করে আর কীভাবে ভাঙে সেটা জানতে চায়, আর ধৈর্য ধরে খুঁটিয়ে দেখতে পারে।",
   jobs:["SOC Analyst","Penetration Tester","AppSec Engineer","Bug Bounty Hunter","Cloud Security Engineer"],

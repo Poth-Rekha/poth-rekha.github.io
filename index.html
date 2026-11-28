@@ -7,7 +7,7 @@
 <meta name="description" content="শূন্য থেকে প্রফেশনাল: সাইবার সিকিউরিটি, AI/ML, ডেটা সায়েন্স, ওয়েব ডেভেলপমেন্ট আর ক্লাউড/DevOps-এর ফ্রি, ধাপে ধাপে ক্যারিয়ার রোডম্যাপ।">
 <meta property="og:title" content="Pothrekha · পথরেখা">
 <meta property="og:description" content="তোমার ক্যারিয়ারের পথরেখা। শূন্য থেকে প্রফেশনাল, পুরোপুরি ফ্রি।">
-<meta name="theme-color" content="#0E1726">
+<meta name="theme-color" content="#2E2F8F">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -16,33 +16,37 @@
 <script>try{var t=localStorage.getItem("pothrekha-theme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: landing (hero + auth + path previews) → app shell with sticky top bar; views: today (sheet + rail), roadmap timeline, paths gallery, quiz, glossary, guide */
 :root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --sunk:#E8ECF3; --line:#D5DCE6; --line-soft:#E6EAF1;
-  --ink:#0E1726; --muted:#55627A; --faint:#8592A8;
-  --brand:#4F46E5; --brand-ink:#FFFFFF; --brand-soft:#E8E7FC;
-  --ok:#15803D; --ok-soft:#DCF3E4; --info:#2052A6; --info-soft:#DFE8F8; --warn:#8A5A00; --warn-soft:#FBF0D3;
-  --pc:#4F46E5; /* active path color */
-  --shadow:0 1px 2px rgba(14,23,38,.06),0 10px 30px -14px rgba(14,23,38,.22);
-  --f-display:"Sora","Hind Siliguri",system-ui,sans-serif;
+  --bg:#F3F4EF; --surface:#FFFFFF; --sunk:#E9EBE4; --line:#D9DCD2; --line-soft:#E8EAE3;
+  --ink:#15161E; --muted:#585C68; --faint:#8C909A;
+  --brand:#2E2F8F; --brand-ink:#FFFFFF; --brand-soft:#E7E7F5;
+  --gold:#F0A531; --gold-ink:#2A1A00; --night:#17184A; --night-ink:#F3F1FF;
+  --ok:#2F7D5B; --ok-soft:#DDF0E5; --info:#2E4FA8; --info-soft:#E1E8F7; --warn:#8A5A00; --warn-soft:#FBEFD2;
+  --shadow:0 1px 1px rgba(21,22,30,.05),0 12px 32px -16px rgba(21,22,30,.22);
+  --pc:#2E2F8F; /* active path colour */
+  --f-display:"Bricolage Grotesque","Hind Siliguri",system-ui,sans-serif;
+  --f-bn-display:"Galada","Hind Siliguri",cursive;
   --f-body:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
-  --r:14px;
+  --r:16px;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0A1019; --surface:#121A26; --sunk:#192333; --line:#253246; --line-soft:#1C2737;
-  --ink:#E8EDF5; --muted:#9AA8BC; --faint:#6C7A90;
-  --brand:#8B85FF; --brand-ink:#0B0A26; --brand-soft:#221F4A;
-  --ok:#4ADE80; --ok-soft:#113024; --info:#8AB4F8; --info-soft:#17263E; --warn:#F0C35A; --warn-soft:#33280E;
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -16px rgba(0,0,0,.7); color-scheme:dark}}
+  --bg:#0D0E1A; --surface:#15172A; --sunk:#1D2036; --line:#2A2D48; --line-soft:#212440;
+  --ink:#ECEBF4; --muted:#A3A5BA; --faint:#6F7290;
+  --brand:#A3A4F7; --brand-ink:#11123A; --brand-soft:#25275A;
+  --gold:#F5B84F; --gold-ink:#241500; --night:#0A0B22; --night-ink:#F3F1FF;
+  --ok:#5FD39A; --ok-soft:#12301F; --info:#93B3F5; --info-soft:#1A2646; --warn:#F0C35A; --warn-soft:#33280E;
+  --shadow:0 1px 1px rgba(0,0,0,.4),0 14px 34px -18px rgba(0,0,0,.8); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0A1019; --surface:#121A26; --sunk:#192333; --line:#253246; --line-soft:#1C2737;
-  --ink:#E8EDF5; --muted:#9AA8BC; --faint:#6C7A90;
-  --brand:#8B85FF; --brand-ink:#0B0A26; --brand-soft:#221F4A;
-  --ok:#4ADE80; --ok-soft:#113024; --info:#8AB4F8; --info-soft:#17263E; --warn:#F0C35A; --warn-soft:#33280E;
-  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -16px rgba(0,0,0,.7); color-scheme:dark}
+  --bg:#0D0E1A; --surface:#15172A; --sunk:#1D2036; --line:#2A2D48; --line-soft:#212440;
+  --ink:#ECEBF4; --muted:#A3A5BA; --faint:#6F7290;
+  --brand:#A3A4F7; --brand-ink:#11123A; --brand-soft:#25275A;
+  --gold:#F5B84F; --gold-ink:#241500; --night:#0A0B22; --night-ink:#F3F1FF;
+  --ok:#5FD39A; --ok-soft:#12301F; --info:#93B3F5; --info-soft:#1A2646; --warn:#F0C35A; --warn-soft:#33280E;
+  --shadow:0 1px 1px rgba(0,0,0,.4),0 14px 34px -18px rgba(0,0,0,.8); color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
@@ -65,68 +69,204 @@ code{font-family:var(--f-mono);font-size:.86em;background:var(--sunk);padding:1p
 .btn:disabled{opacity:.4;cursor:default}
 .btn svg{width:16px;height:16px}
 
-/* Logo */
+/* Logo / wordmark */
 .logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.logo svg{width:34px;height:34px;flex:none}
-.logo b{font-family:var(--f-display);font-size:18px;font-weight:700;letter-spacing:-.02em}
-.logo small{display:block;font-size:11px;color:var(--muted);font-family:var(--f-body);margin-top:-2px}
+.logo svg{width:36px;height:36px;flex:none}
+.wm{display:flex;flex-direction:column;line-height:1}
+.wm b{font-family:var(--f-bn-display);font-weight:400;font-size:25px;letter-spacing:.01em;color:var(--ink)}
+.wm small{font-family:var(--f-mono);font-size:9.5px;letter-spacing:.32em;color:var(--muted);margin-top:3px}
+.bn-display{font-family:var(--f-bn-display);font-weight:400;letter-spacing:0}
+.mono{font-family:var(--f-mono)}
+.small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:700}
+.btn.gold:hover{filter:brightness(1.05);border-color:var(--gold)}
+.btn.ghost{background:transparent}
+.btn.big{padding:14px 22px;font-size:16px;border-radius:14px}
+
+/* Forms (shared) */
+input[type=date],input[type=search],input[type=text],input[type=password]{font:inherit;font-size:15px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+input:focus{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:0;border-color:var(--brand)}
+.authmsg{font-size:13.5px;color:#C8433A;min-height:1.2em}
+.sync{font-size:12px;color:var(--faint)}
 
 /* ============ Landing ============ */
-.landing{min-height:100vh}
-.lhero{position:relative;overflow:hidden;padding-block:28px 56px;border-bottom:1px solid var(--line);background:
-  radial-gradient(900px 400px at 85% -10%,color-mix(in srgb,var(--brand) 16%,transparent),transparent 70%),
-  radial-gradient(700px 360px at -10% 110%,color-mix(in srgb,#1F8A70 12%,transparent),transparent 70%),var(--bg)}
-.lhero .route{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
-.lnav{display:flex;justify-content:space-between;align-items:center;gap:12px;position:relative}
-.lgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,420px);gap:48px;align-items:center;margin-top:48px;position:relative}
-@media (max-width:900px){.lgrid{grid-template-columns:1fr;gap:28px;margin-top:28px}}
-.lhero h1{font-size:clamp(34px,5.2vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
-.lhero h1 .bn{display:block;font-family:var(--f-body);font-weight:700;font-size:.62em;letter-spacing:0;color:var(--brand);margin-top:10px}
-.lhero .lead{font-size:clamp(16px,1.6vw,18px);color:var(--muted);max-width:54ch;margin:18px 0 22px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.pchip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:13.5px;font-weight:500}
-.pchip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
-.lstats{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px}
-.lstats b{display:block;font-family:var(--f-display);font-size:26px;font-weight:700}
-.lstats span{font-size:13px;color:var(--muted)}
-.authcard{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
-.authcard h2{font-size:20px;margin-bottom:4px}
-.authcard p.sub{margin:0 0 16px;color:var(--muted);font-size:14px}
-.atabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:11px;margin-bottom:16px}
-.atabs button{flex:1;border:0;background:transparent;padding:8px;border-radius:8px;font-size:14px;color:var(--muted)}
+.landing{min-height:100vh;overflow-x:clip}
+.lnav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+.lnav-in{display:flex;align-items:center;gap:20px;min-height:68px}
+.lnav-links{display:flex;gap:4px;margin-left:auto}
+.lnav-links a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500}
+.lnav-links a:hover{color:var(--ink);background:var(--sunk)}
+.lnav-cta{display:flex;gap:8px;align-items:center}
+@media (max-width:720px){.lnav-links{display:none}.lnav-cta{margin-left:auto}}
+
+.hero{padding-block:clamp(24px,5vw,56px) clamp(40px,6vw,80px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center;background:var(--night);color:var(--night-ink);border-radius:32px;padding:clamp(28px,5vw,64px);position:relative;overflow:hidden;isolation:isolate}
+.hero-grid::before{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(600px 380px at 85% 10%,rgba(240,165,49,.22),transparent 65%),
+  radial-gradient(520px 420px at 0% 100%,rgba(120,122,255,.28),transparent 65%)}
+.hero-grid::after{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(240,165,49,.28);border-radius:22px;pointer-events:none;z-index:-1}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;border-radius:24px}}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 22px;font-size:14px;padding:6px 14px 6px 10px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(240,165,49,.25)}
+.hero h1{font-family:var(--f-display);font-size:clamp(34px,5.4vw,64px);line-height:1.12;font-weight:800;letter-spacing:-.02em;margin:0;color:#fff}
+.hero h1 .bn-display{font-size:1.12em;color:var(--gold)}
+.gold-u{background:linear-gradient(transparent 78%,rgba(240,165,49,.35) 0)}
+.hero .lead{font-size:clamp(16px,1.6vw,18.5px);color:rgba(243,241,255,.78);max-width:52ch;margin:22px 0 28px;line-height:1.7}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.ghost{color:#fff;border-color:rgba(255,255,255,.28)}
+.hero .btn.ghost:hover{border-color:#fff}
+.hero-stats{display:flex;gap:clamp(20px,4vw,44px);flex-wrap:wrap;margin:36px 0 0;padding:20px 0 0;border-top:1.5px dashed rgba(255,255,255,.18)}
+.hero-stats div{margin:0}
+.hero-stats dt{font-family:var(--f-display);font-size:30px;font-weight:800;color:#fff}
+.hero-stats dd{margin:2px 0 0;font-size:13px;color:rgba(243,241,255,.65)}
+
+.hero-art{position:relative;min-height:460px;min-width:0}
+.stitch-map{position:absolute;inset:-10px -10px -10px 0;width:100%;height:calc(100% + 20px)}
+.stitch-map .draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .3s cubic-bezier(.6,.05,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.stitch-map .pins circle,.stitch-map .pin-labels{opacity:0;animation:pop .5s forwards}
+.stitch-map .pins circle:nth-child(1){animation-delay:.2s}.stitch-map .pins circle:nth-child(2){animation-delay:.9s}.stitch-map .pins circle:nth-child(3){animation-delay:1.4s}.stitch-map .pins circle:nth-child(4){animation-delay:1.9s}.stitch-map .pins circle:nth-child(n+5){animation-delay:2.5s}
+.stitch-map .pin-labels{animation-delay:2.6s}
+@keyframes pop{to{opacity:1}}
+.mock{position:absolute;left:4%;top:16%;width:min(330px,82%);background:var(--surface);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-2.5deg);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-2.5deg) translateY(-8px)}}
+.mock-top{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+.mock-dot{width:9px;height:9px;border-radius:50%}
+.mock-title{font-weight:700;font-size:18px;margin:8px 0 12px;font-family:var(--f-display)}
+.mock-video{height:96px;border-radius:12px;background:linear-gradient(135deg,#1F2160,#3A2B7A 55%,#7A3B2E);display:flex;align-items:flex-end;justify-content:space-between;padding:10px;position:relative;color:#fff;font-size:11px}
+.mock-video .play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.mock-video .play svg{width:18px;height:18px;color:#111;margin-left:2px}
+.mock-tasks{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px}
+.mock-tasks li{display:flex;align-items:center;gap:9px}
+.mock-tasks i{width:20px;height:20px;border-radius:6px;border:2px solid var(--faint);display:grid;place-items:center;flex:none}
+.mock-tasks li.on{color:var(--muted);text-decoration:line-through}
+.mock-tasks li.on i{background:var(--ok);border-color:var(--ok)}
+.mock-tasks i svg{width:12px;height:12px;color:#fff}
+.mock-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
+.streakpill{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#C2410C;background:#FFEDD5;padding:3px 10px;border-radius:99px;font-size:12.5px}
+.streakpill svg{width:14px;height:14px}
+@media (max-width:900px){.hero-art{min-height:420px}.mock{left:50%;transform:translateX(-50%) rotate(-2deg);top:12%;animation:none}}
+
+.sources{padding-block:4px 8px}
+.sources .small{text-align:center;margin-bottom:12px}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:44px;width:max-content;animation:marq 38s linear infinite}
+.track span{font-family:var(--f-display);font-weight:700;font-size:19px;color:var(--faint);white-space:nowrap}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+.lsec{padding-block:clamp(56px,8vw,104px) 0}
+.sec-head{max-width:720px;margin-bottom:30px}
+.sec-head h2{font-family:var(--f-display);font-size:clamp(28px,3.8vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:10px 0 0}
+.sec-head h2 .bn-display{color:var(--brand);font-size:1.1em}
+.sec-head p:not(.small){color:var(--muted);margin:14px 0 0;font-size:16.5px;max-width:60ch}
+
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.ptab{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--surface);border-radius:99px;padding:9px 16px 9px 12px;font-weight:600;font-size:14.5px;color:var(--muted)}
+.ptab i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.ptab[aria-selected="true"]{border-color:var(--c);color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 18%,transparent)}
+.ppanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow)}
+@media (max-width:860px){.ppanel{grid-template-columns:1fr}}
+.pp-info{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px;border-right:1.5px dashed var(--line)}
+@media (max-width:860px){.pp-info{border-right:0;border-bottom:1.5px dashed var(--line)}}
+.pp-info .glyph{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.pp-info .glyph svg{width:28px;height:28px}
+.pp-info h3{font-family:var(--f-display);font-size:28px;font-weight:800;letter-spacing:-.01em;margin:0}
+.pp-info .en{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;color:var(--c);margin-top:-8px}
+.pp-info p{margin:0;color:var(--muted)}
+.pp-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.pp-meta b{display:block;font-family:var(--f-display);font-size:22px;font-weight:800}
+.pp-meta span{font-size:12.5px;color:var(--muted)}
+.pp-stages{padding:clamp(24px,4vw,40px);background:color-mix(in srgb,var(--c) 5%,var(--surface));display:flex;flex-direction:column;gap:0}
+.pp-stage{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;position:relative;padding-bottom:22px}
+.pp-stage:last-child{padding-bottom:0}
+.pp-stage::before{content:"";position:absolute;left:21px;top:46px;bottom:4px;border-left:2px dashed color-mix(in srgb,var(--c) 45%,transparent)}
+.pp-stage:last-child::before{display:none}
+.pp-stage .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c);color:#fff;font-family:var(--f-mono);font-weight:600;font-size:13px}
+.pp-stage h4{margin:0;font-size:17px;font-family:var(--f-display);font-weight:700}
+.pp-stage p{margin:3px 0 8px;font-size:14px;color:var(--muted)}
+.pp-phases{display:flex;flex-wrap:wrap;gap:6px}
+.pp-phases span{font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.pp-cta{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+
+.how3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:x;position:relative}
+@media (max-width:820px){.how3{grid-template-columns:1fr}}
+.how3 li{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;position:relative}
+.how3 .num{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-family:var(--f-bn-display);font-size:30px;margin-bottom:16px;border:2px dashed color-mix(in srgb,var(--brand) 40%,transparent)}
+.how3 h3{font-family:var(--f-display);font-size:20px;font-weight:700;margin:0 0 6px}
+.how3 p{margin:0;color:var(--muted)}
+
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.b{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;overflow:hidden;min-width:0}
+.b h3{font-family:var(--f-display);font-size:19px;font-weight:700;margin:12px 0 6px}
+.b p{margin:0;color:var(--muted);font-size:14.5px}
+.b .bi{width:30px;height:30px;color:var(--brand)}
+.b-video{grid-column:span 3;background:var(--night);color:var(--night-ink);border-color:transparent}
+.b-video p{color:rgba(243,241,255,.72)}.b-video .bi{color:#FF4E45}
+.b-streak{grid-column:span 3}.b-streak .bi{color:#F97316}
+.b-flames{display:flex;gap:6px;margin-top:16px}
+.b-flames i{flex:1;height:34px;border-radius:10px;background:linear-gradient(160deg,#FDBA74,#F97316 60%,#DC2626)}
+.b-flames i.off{background:var(--sunk)}
+.b-bn{grid-column:span 2}.b-cert{grid-column:span 2}.b-app{grid-column:span 2}
+.b-zero{grid-column:span 6;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:center;background:color-mix(in srgb,var(--gold) 14%,var(--surface));border-color:color-mix(in srgb,var(--gold) 35%,var(--line))}
+.b-zero .bi{grid-row:span 2;width:40px;height:40px;color:#B26B00}
+.b-zero h3{margin:0}
+.b-big{position:absolute;right:16px;top:-14px;font-size:110px;line-height:1;color:color-mix(in srgb,var(--brand) 14%,transparent)}
+@media (max-width:820px){.bento{grid-template-columns:1fr}.b{grid-column:auto!important}.b-zero{grid-template-columns:1fr}.b-zero .bi{grid-row:auto}}
+
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start}
+@media (max-width:820px){.faq-grid{grid-template-columns:1fr}}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 20px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--f-mono);font-size:20px;color:var(--brand);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 18px;color:var(--muted)}
+
+.cta-band{padding-block:clamp(56px,8vw,104px)}
+.cta-in{background:var(--night);color:var(--night-ink);border-radius:32px;padding:clamp(36px,6vw,72px) clamp(24px,5vw,64px);text-align:center;position:relative;overflow:hidden}
+.cta-stitch{position:absolute;left:0;right:0;top:18px;width:100%;height:90px;opacity:.7}
+.cta-in h2{font-family:var(--f-display);font-size:clamp(30px,4.6vw,52px);font-weight:800;margin:30px 0 10px;color:#fff}
+.cta-in h2 .bn-display{color:var(--gold);font-size:1.12em}
+.cta-in p{color:rgba(243,241,255,.75);margin:0 0 26px}
+.lfoot{padding-block:28px 40px;border-top:1.5px dashed var(--line)}
+.lfoot-in{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.lfoot-in p{margin:0}
+.lfoot-in a:not(.logo){color:var(--muted)}
+
+/* Auth modal */
+.modal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
+.modal-bg{position:absolute;inset:0;background:rgba(10,11,30,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.authcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);width:min(440px,100%);max-height:calc(100vh - 32px);overflow:auto;animation:rise .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.modal-x{position:absolute;right:14px;top:14px;font-size:14px}
+.authcard h2{font-family:var(--f-display);font-size:24px;font-weight:800;margin:18px 0 4px}
+.authcard p.sub{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.atabs{display:flex;gap:4px;background:var(--sunk);padding:4px;border-radius:12px;margin-bottom:16px}
+.atabs button{flex:1;border:0;background:transparent;padding:9px;border-radius:9px;font-size:14px;color:var(--muted)}
 .atabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
 #authForm{display:flex;flex-direction:column;gap:14px}
 #authForm label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted)}
-input[type=date],input[type=search],input[type=text],input[type=password]{font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-input:focus{outline:2px solid color-mix(in srgb,var(--brand) 50%,transparent);outline-offset:0;border-color:var(--brand)}
-.authmsg{font-size:13.5px;color:#C2410C;min-height:1.2em}
-.sync{font-size:12px;color:var(--faint)}
-.lsection{padding-block:56px}
-.lsection h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
-.lsection .sub{color:var(--muted);max-width:60ch;margin:0 0 26px}
-.howgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.how{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-.how .n{font-family:var(--f-mono);font-size:12px;color:var(--brand);font-weight:600}
-.how b{display:block;font-family:var(--f-display);font-size:16.5px;margin:6px 0 4px}
-.how span{color:var(--muted);font-size:14px}
+
+/* Path cards (app "all paths" view) */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
-.pcard::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--c)}
+.pcard{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);overflow:hidden;min-width:0}
+.pcard::before{content:"";position:absolute;left:24px;right:24px;top:0;border-top:3px dashed var(--c)}
 .pcard .ph{display:flex;align-items:center;gap:12px}
-.pcard .glyph{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c);flex:none}
+.pcard .glyph{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);flex:none}
 .pcard .glyph svg{width:24px;height:24px}
-.pcard h3{font-size:18px}
-.pcard .en{font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+.pcard h3{font-family:var(--f-display);font-size:19px;font-weight:700;margin:0}
+.pcard .en{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.1em}
 .pcard p{margin:0;color:var(--muted);font-size:14.5px}
 .jobs{display:flex;flex-wrap:wrap;gap:6px}
-.jobs span{font-size:12px;padding:2px 9px;border-radius:99px;background:var(--sunk);color:var(--muted)}
+.jobs span{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--sunk);color:var(--muted)}
 .pmeta{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);font-family:var(--f-mono)}
 .pcard .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
 .pcard .pbar{height:6px;background:var(--sunk);border-radius:3px;overflow:hidden}
 .pcard .pbar i{display:block;height:100%;background:var(--c)}
 .pcard.active{outline:2px solid var(--c);outline-offset:-2px}
-.lfoot{border-top:1px solid var(--line);padding-block:26px;color:var(--muted);font-size:13.5px}
-.lfoot .container{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.stitch-map .draw{stroke-dashoffset:0;animation:none}.stitch-map .pins circle,.stitch-map .pin-labels{opacity:1;animation:none}.mock,.track{animation:none}}
 
 /* ============ App shell ============ */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
@@ -349,11 +489,58 @@ a.go svg{width:13px;height:13px;flex:none}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);z-index:40;box-shadow:var(--shadow)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ============ Redesign layer for the app ============ */
+body{background:var(--bg)}
+h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.015em}
+.topbar{background:color-mix(in srgb,var(--bg) 88%,transparent);border-bottom:1.5px dashed var(--line)}
+.topbar .logo svg{width:34px;height:34px}
+.tabs a{border-radius:99px;padding:8px 14px}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.pathpick{border-width:1.5px;border-color:color-mix(in srgb,var(--pc) 45%,var(--line));background:color-mix(in srgb,var(--pc) 8%,var(--surface))}
+.btn{border-radius:12px}
+.btn.primary{background:var(--brand);border-color:var(--brand)}
+.sheet{border-radius:26px;box-shadow:var(--shadow)}
+.dayhero{padding:30px 32px 24px;background:
+  radial-gradient(500px 200px at 100% 0%,color-mix(in srgb,var(--pc) 14%,transparent),transparent 70%),var(--surface)}
+.dayhero::before{left:32px;right:32px;height:0;top:0;background:none;border-top:3px dashed var(--pc)}
+.dayhero h1{font-size:clamp(26px,3.4vw,36px);font-weight:800}
+.eyebrow{letter-spacing:.14em}
+.block{padding:24px 32px}
+.block h3{font-size:16px}
+.why{border-radius:16px;border-left:4px solid var(--pc);background:color-mix(in srgb,var(--pc) 7%,var(--surface))}
+.fix{border-radius:16px;border-left:4px solid var(--ok)}
+.task{border-radius:16px;padding:16px 18px;background:var(--surface);border:1.5px solid var(--line-soft);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.task:hover{border-color:var(--line)}
+.task.checked{background:var(--ok-soft);border-color:transparent}
+.cb{border-radius:9px;width:28px;height:28px}
+a.go{border-radius:99px}
+.term{border-radius:14px;background:var(--surface);border:1.5px dashed var(--line)}
+.dayfoot{padding:18px 32px;border-top:1.5px dashed var(--line);background:transparent}
+.card{border-radius:22px}
+.cal .cell{border-radius:10px}
+.welcome{padding:40px 36px;background:radial-gradient(520px 260px at 100% 0%,color-mix(in srgb,var(--pc) 14%,transparent),transparent 70%),var(--surface)}
+.welcome h1{font-weight:800}
+.step{border-radius:16px;background:var(--surface);border:1.5px dashed var(--line)}
+.phase .node b{border-radius:16px}
+.phase .node i{width:0;border-left:2px dashed var(--line);background:none}
+.phase .body{border-radius:22px}
+.dl{border-radius:14px;background:var(--surface)}
+.stagehead{border-top:1.5px dashed var(--line)}
+.stagehead h2{font-size:28px;font-weight:800}
+.qcard{border-radius:26px}
+.opt{border-radius:16px;background:var(--surface)}
+.rrow{border-radius:22px}
+.gitem{border-radius:16px}
+.guide .card{border-radius:22px}
+.pagehead h1{font-weight:800}
+.vcard{border-radius:16px;background:var(--surface)}
+.toast{border-radius:14px;background:var(--night);color:var(--night-ink)}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M9 30c6 0 6-8 11-8s5-12 11-12" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-dasharray="0.1 5.5"/><circle cx="9" cy="30" r="3" fill="#fff"/><circle cx="31" cy="10" r="3.6" fill="#fff"/><circle cx="31" cy="10" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#2E2F8F"/><path d="M8 29c7 0 6-9 12-9s5-10 12-10" fill="none" stroke="#F0A531" stroke-width="3" stroke-linecap="round" stroke-dasharray="4.5 3.5"/><circle cx="8" cy="29" r="3.2" fill="#fff"/><circle cx="32" cy="10" r="4" fill="#F0A531"/><circle cx="32" cy="10" r="1.6" fill="#2E2F8F"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M3 8.5l3.2 3L13 4.5"/></symbol>
   <symbol id="i-ext" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
   <symbol id="i-bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></g></symbol>
@@ -380,56 +567,165 @@ a.go svg{width:13px;height:13px;flex:none}
 
 <!-- ================= Landing ================= -->
 <div id="landing" class="landing" hidden>
-  <header class="lhero gutter">
-    <svg class="route" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 520 C 200 520, 260 360, 470 380 S 760 520, 880 300 S 1080 80, 1240 120" fill="none" stroke="var(--brand)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
-    <div class="container">
-      <nav class="lnav"><a class="logo" href="#" style="color:var(--brand)"><svg><use href="#i-logo"/></svg><span style="color:var(--ink)"><b>Pothrekha</b><small>পথরেখা</small></span></a><span style="display:flex;gap:8px;align-items:center"><button class="iconbtn themebtn" type="button" aria-label="লাইট বা ডার্ক মোড"><svg class="ico-moon"><use href="#i-moon"/></svg><svg class="ico-sun"><use href="#i-sun"/></svg></button><a class="btn" href="#paths-preview">সব পথ দেখো</a></span></nav>
-      <div class="lgrid">
-        <div>
-          <div class="eyebrow">Zero → Professional · 100% Free</div>
-          <h1>তোমার ক্যারিয়ারের পথরেখা<span class="bn">শূন্য থেকে প্রফেশনাল, ধাপে ধাপে</span></h1>
-          <p class="lead">কোন পথ তোমার জন্য, সেটা কয়েকটা প্রশ্নের উত্তরে খুঁজে নাও। তারপর প্রতিদিনের ছোট ছোট কাজ, ফ্রি ভিডিও কোর্স, সহজ বাংলা ব্যাখ্যা আর হাতে-কলমের প্র্যাকটিস। কম্পিউটারে একদম নতুন হলেও সমস্যা নেই। কোনো টাকা লাগবে না।</p>
-          <div class="chips" id="heroChips"></div>
-          <div class="lstats"><div><b id="stPaths">৫</b><span>ক্যারিয়ার পথ</span></div><div><b id="stSessions">—</b><span>ধাপে ধাপে সেশন</span></div><div><b id="stTasks">—</b><span>হাতে-কলমের কাজ</span></div></div>
-        </div>
-        <div class="authcard" id="authBox">
-          <h2 id="authTitle">শুরু করো</h2>
-          <p class="sub">একটা ইউজারনেম আর পাসওয়ার্ড, ব্যস। যেকোনো ফোন বা কম্পিউটার থেকে লগইন করা যাবে।</p>
-          <div class="atabs" role="tablist">
-            <button id="tabSignup" role="tab" aria-selected="true" type="button">নতুন অ্যাকাউন্ট</button>
-            <button id="tabLogin" role="tab" aria-selected="false" type="button">লগইন</button>
-          </div>
-          <form id="authForm" novalidate>
-            <label for="uName">ইউজারনেম<input id="uName" type="text" autocomplete="username" placeholder="যেমন: rafi_01" maxlength="20" autocapitalize="none" spellcheck="false"></label>
-            <label for="uPass">পাসওয়ার্ড<input id="uPass" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"></label>
-            <button class="btn primary" id="authBtn" type="submit" style="padding:12px">অ্যাকাউন্ট খোলো</button>
-            <div id="authMsg" class="authmsg" role="alert"></div>
-          </form>
-          <div id="modeNote" class="sync"></div>
-        </div>
+  <header class="lnav gutter">
+    <div class="container lnav-in">
+      <a class="logo" href="#"><svg><use href="#i-logo"/></svg><span class="wm"><b>পথরেখা</b><small>POTHREKHA</small></span></a>
+      <nav class="lnav-links" aria-label="সেকশন">
+        <a href="#l-paths">পথগুলো</a><a href="#l-how">কীভাবে চলে</a><a href="#l-faq">প্রশ্ন</a>
+      </nav>
+      <div class="lnav-cta">
+        <button class="iconbtn themebtn" type="button" aria-label="লাইট বা ডার্ক মোড"><svg class="ico-moon"><use href="#i-moon"/></svg><svg class="ico-sun"><use href="#i-sun"/></svg></button>
+        <button class="btn ghost" type="button" data-auth="login">লগইন</button>
       </div>
     </div>
   </header>
-  <section class="lsection gutter"><div class="container">
-    <h2>কীভাবে কাজ করে</h2><p class="sub">তিনটা ধাপ। বাকিটা প্রতিদিন একটু একটু করে।</p>
-    <div class="howgrid">
-      <div class="how"><span class="n">০১</span><b>কয়েকটা প্রশ্নের উত্তর দাও</b><span>তোমার আগ্রহ, লক্ষ্য আর অভ্যাস দেখে কোন পথ সবচেয়ে মানায়, সেটা দেখানো হবে।</span></div>
-      <div class="how"><span class="n">০২</span><b>পথ বেছে শুরু করো</b><span>যেদিন "শুরু করো" চাপবে, সেদিন Day 1। ক্যালেন্ডারে প্রতিদিনের কাজ নিজে থেকে বসে যাবে।</span></div>
-      <div class="how"><span class="n">০৩</span><b>প্রতিদিন টিক দাও</b><span>প্রতিটা সেশনে ফ্রি ভিডিও কোর্স, বাংলা ভিডিও খোঁজার বাটন, আর প্রতিটা কাজের "কী হচ্ছে" ব্যাখ্যা। কোনো দিন মিস হলে বাকি কাজ সামনে সরে যাবে।</span></div>
+
+  <section class="hero gutter">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="kicker"><span class="dot"></span>৫টা ক্যারিয়ার · সম্পূর্ণ ফ্রি · বাংলায়</p>
+        <h1><span class="bn-display">শূন্য</span> থেকে <span class="bn-display gold-u">প্রফেশনাল</span>,<br>প্রতিদিন একটা সেলাই।</h1>
+        <p class="lead">কোন ক্যারিয়ার তোমার, ছোট একটা প্রশ্নোত্তরে খুঁজে নাও। তারপর প্রতিদিনের ছোট কাজ, ফ্রি ভিডিও আর সহজ বাংলা ব্যাখ্যা। নকশিকাঁথার মতো, একটা একটা ফোঁড়ে পুরো পথ।</p>
+        <div class="hero-cta">
+          <button class="btn gold big" type="button" data-auth="signup">ফ্রিতে শুরু করো <span aria-hidden="true">→</span></button>
+          <a class="btn ghost big" href="#l-paths">পথগুলো দেখো</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt id="hsSessions">—</dt><dd>সেশন</dd></div>
+          <div><dt id="hsTasks">—</dt><dd>হাতে-কলমের কাজ</dd></div>
+          <div><dt>৳০</dt><dd>খরচ, সবসময়</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg class="stitch-map" viewBox="0 0 520 560">
+          <defs><mask id="draw"><path class="draw" d="M40 520 C 170 520, 120 400, 250 392 S 430 330, 380 230 S 200 160, 300 90 S 470 50, 490 40" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/></mask></defs>
+          <path d="M40 520 C 170 520, 120 400, 250 392 S 430 330, 380 230 S 200 160, 300 90 S 470 50, 490 40" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="12 9" mask="url(#draw)"/>
+          <g class="pins">
+            <circle cx="40" cy="520" r="9" fill="var(--night-ink)" stroke="var(--gold)" stroke-width="3"/>
+            <circle cx="250" cy="392" r="7" fill="var(--gold)"/>
+            <circle cx="380" cy="230" r="7" fill="var(--gold)"/>
+            <circle cx="300" cy="90" r="7" fill="var(--gold)"/>
+            <circle cx="490" cy="40" r="12" fill="var(--gold)"/><circle cx="490" cy="40" r="5" fill="var(--night)"/>
+          </g>
+          <g class="pin-labels" font-family="JetBrains Mono, monospace" font-size="13" fill="var(--night-ink)" opacity=".8">
+            <text x="62" y="545">DAY 1</text><text x="268" y="420">STAGE 1</text><text x="398" y="258">STAGE 2</text><text x="318" y="118">STAGE 3</text><text x="430" y="20">PRO</text>
+          </g>
+        </svg>
+        <div class="mock">
+          <div class="mock-top"><span class="mock-dot" style="background:#C8433A"></span><span class="mono">DAY 12 · STAGE 1 · সাইবার সিকিউরিটি</span></div>
+          <div class="mock-title">SQL Injection: প্রথম ধাক্কা</div>
+          <div class="mock-video"><span class="play"><svg><use href="#i-play"/></svg></span><span class="mono">ফ্রি কোর্স · ১২ ঘণ্টা</span></div>
+          <ul class="mock-tasks">
+            <li class="on"><i><svg><use href="#i-check"/></svg></i>টপিক পেজটা পড়ো</li>
+            <li class="on"><i><svg><use href="#i-check"/></svg></i>প্রথম ল্যাবটা করো</li>
+            <li><i></i>নিজের ভাষায় নোট লিখো</li>
+          </ul>
+          <div class="mock-foot"><span class="streakpill"><svg><use href="#i-flame"/></svg>৭ দিন</span><span class="mono">২/৩ কাজ</span></div>
+        </div>
+      </div>
     </div>
-  </div></section>
-  <section class="lsection gutter" id="paths-preview" style="padding-top:0"><div class="container">
-    <h2>৫টা পথ, প্রতিটা শূন্য থেকে প্রফেশনাল</h2><p class="sub">টেক ইন্ডাস্ট্রিতে এখন সবচেয়ে চাহিদার পাঁচটা ক্যারিয়ার। প্রতিটায় তিনটা স্টেজ: বিগিনার, ইন্টারমিডিয়েট আর প্রফেশনাল।</p>
-    <div class="pgrid" id="previewGrid"></div>
-  </div></section>
-  <footer class="lfoot gutter"><div class="container"><span>Pothrekha · পথরেখা</span><span>সব রিসোর্স ফ্রি আর বৈধ। শেখো, বানাও, এগিয়ে যাও।</span></div></footer>
+  </section>
+
+  <section class="sources gutter" aria-label="যেসব ফ্রি জায়গা থেকে শিখবে">
+    <div class="container">
+      <p class="mono small">যেসব ফ্রি জায়গা থেকে শিখবে</p>
+      <div class="marquee"><div class="track">
+        <span>freeCodeCamp</span><span>Harvard CS50</span><span>PortSwigger Academy</span><span>Kaggle Learn</span><span>The Odin Project</span><span>OverTheWire</span><span>Google ML Crash Course</span><span>MDN Web Docs</span><span>fast.ai</span><span>Hugging Face</span><span>AWS Skill Builder</span><span>Khan Academy</span>
+        <span aria-hidden="true">freeCodeCamp</span><span aria-hidden="true">Harvard CS50</span><span aria-hidden="true">PortSwigger Academy</span><span aria-hidden="true">Kaggle Learn</span><span aria-hidden="true">The Odin Project</span><span aria-hidden="true">OverTheWire</span><span aria-hidden="true">Google ML Crash Course</span><span aria-hidden="true">MDN Web Docs</span><span aria-hidden="true">fast.ai</span><span aria-hidden="true">Hugging Face</span><span aria-hidden="true">AWS Skill Builder</span><span aria-hidden="true">Khan Academy</span>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="lsec gutter" id="l-paths">
+    <div class="container">
+      <div class="sec-head"><p class="mono small">০১ · পথ</p><h2>পাঁচটা পথ। প্রতিটা <span class="bn-display">শূন্য</span> থেকে শুরু।</h2><p>টেক ইন্ডাস্ট্রিতে এখন সবচেয়ে চাহিদার পাঁচটা ক্যারিয়ার। প্রতিটায় বিগিনার, ইন্টারমিডিয়েট আর প্রফেশনাল, তিনটা ধাপ।</p></div>
+      <div class="ptabs" id="ptabs" role="tablist"></div>
+      <div class="ppanel" id="ppanel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section class="lsec gutter" id="l-how">
+    <div class="container">
+      <div class="sec-head"><p class="mono small">০২ · কীভাবে চলে</p><h2>তিন ধাপ, তারপর শুধু প্রতিদিন একটু করে।</h2></div>
+      <ol class="how3">
+        <li><span class="num">১</span><h3>প্রশ্নোত্তর দাও</h3><p>আট প্রশ্নে তোমার আগ্রহ, লক্ষ্য আর সময় দেখে কোন পথ সবচেয়ে মানায়, কারণসহ দেখাবে।</p></li>
+        <li><span class="num">২</span><h3>"শুরু করো" চাপো</h3><p>সেদিন Day 1। প্রতিটা সেশন তার সময় অনুযায়ী ক্যালেন্ডারে নিজে থেকে বসে যায়।</p></li>
+        <li><span class="num">৩</span><h3>প্রতিদিন টিক দাও</h3><p>ভিডিও দেখো, কাজ করো, টিক দাও। কোনো দিন মিস হলে বাকি কাজ সামনে সরে যায়, কিছু হারায় না।</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="lsec gutter">
+    <div class="container">
+      <div class="sec-head"><p class="mono small">০৩ · ভেতরে যা আছে</p><h2>লম্বা লেখা না, হাতে-কলমে শেখা।</h2></div>
+      <div class="bento">
+        <article class="b b-video"><svg class="bi"><use href="#i-yt"/></svg><h3>ভিডিও দেখে শেখো</h3><p>প্রতিটা সেশনে পূর্ণাঙ্গ ফ্রি কোর্স সাইটের ভেতরেই চলে। সাথে এক ক্লিকে বাংলা ভিডিও খোঁজা।</p></article>
+        <article class="b b-streak"><svg class="bi"><use href="#i-flame"/></svg><h3>স্ট্রিক আর ব্যাজ</h3><p>টানা যত দিন, তত বড় আগুন। দশটা মাইলফলকে দশটা ব্যাজ।</p><div class="b-flames"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div></article>
+        <article class="b b-bn"><span class="b-big bn-display">ক</span><h3>প্রতিটা কাজের বাংলা ব্যাখ্যা</h3><p>"কী হচ্ছে" নোট আর শব্দকোষ, যাতে কোনো শব্দে আটকে না যাও।</p></article>
+        <article class="b b-cert"><svg class="bi"><use href="#i-award"/></svg><h3>স্টেজ সার্টিফিকেট</h3><p>একটা স্টেজ শেষ হলে নিজের নামে সার্টিফিকেট নামাও, LinkedIn-এ শেয়ার করো।</p></article>
+        <article class="b b-app"><svg class="bi"><use href="#i-download"/></svg><h3>ফোনে অ্যাপের মতো</h3><p>হোম স্ক্রিনে ইনস্টল করো। নেট না থাকলেও খোলে।</p></article>
+        <article class="b b-zero"><svg class="bi"><use href="#i-compass"/></svg><h3>একদম নতুনদের জন্যও</h3><p>কম্পিউটার চালানো, টাইপিং, নিজে শেখার কৌশল, সব শুরুর আগেই। জানা থাকলে এক ক্লিকে বাদ।</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="lsec gutter" id="l-faq">
+    <div class="container faq-grid">
+      <div class="sec-head"><p class="mono small">০৪ · প্রশ্ন</p><h2>যা সবাই জানতে চায়</h2></div>
+      <div class="faq">
+        <details><summary>সত্যিই সব ফ্রি?</summary><p>হ্যাঁ। Pothrekha-তে কোনো টাকা লাগে না, আর সব রিসোর্স ফ্রি। শুধু কিছু ঐচ্ছিক সার্টিফিকেশন পরীক্ষায় খরচ আছে, সেটা আগেই পরিষ্কার লেখা থাকে আর ফ্রি বিকল্পও দেওয়া থাকে।</p></details>
+        <details><summary>কিছুই জানি না, পারব?</summary><p>পারবে। প্রতিটা পথের শুরুতে "একদম শুরুর আগে" অংশ আছে: কম্পিউটারের বেসিক, টাইপিং আর কীভাবে নিজে শিখতে হয়।</p></details>
+        <details><summary>কতদিন লাগবে?</summary><p>দিনে ২ ঘণ্টা দিলে বেশিরভাগ পথে প্রফেশনাল পর্যায়ে যেতে ৮ থেকে ১৫ মাস। ক্যালেন্ডার প্রতিটা সেশনের সময় ধরে হিসাব করে দেখায়।</p></details>
+        <details><summary>ইংরেজি ভালো না, সমস্যা?</summary><p>সব ব্যাখ্যা বাংলায়। ভিডিওগুলো বেশিরভাগ ইংরেজিতে, তবে সাবটাইটেল থাকে, আর প্রতিটা সেশনে বাংলা ভিডিও খোঁজার বাটন আছে।</p></details>
+        <details><summary>ফোনে চলবে?</summary><p>চলবে, আর অ্যাপের মতো ইনস্টলও করা যায়। তবে হাতে-কলমের অনেক কাজের জন্য একটা কম্পিউটার লাগবে।</p></details>
+        <details><summary>সার্টিফিকেটটা কি অফিশিয়াল?</summary><p>না, এটা নিজের শেখার রেকর্ড। চাকরিতে আসল প্রমাণ হলো তোমার প্রজেক্ট, আর প্রতিটা পথে কোন অফিশিয়াল সার্টিফিকেশন কাজে লাগে সেটাও বলা আছে।</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band gutter">
+    <div class="container cta-in">
+      <svg class="cta-stitch" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 C 200 90, 260 30, 460 40 S 760 110, 960 60 S 1140 20, 1200 30" fill="none" stroke="var(--gold)" stroke-width="3" stroke-dasharray="12 9" stroke-linecap="round"/></svg>
+      <h2>আজকেই <span class="bn-display">প্রথম ফোঁড়</span> দাও।</h2>
+      <p>একটা ইউজারনেম আর পাসওয়ার্ড, ব্যস। যেকোনো ফোন বা কম্পিউটার থেকে চলবে।</p>
+      <button class="btn gold big" type="button" data-auth="signup">ফ্রিতে শুরু করো <span aria-hidden="true">→</span></button>
+    </div>
+  </section>
+
+  <footer class="lfoot gutter"><div class="container lfoot-in">
+    <a class="logo" href="#"><svg><use href="#i-logo"/></svg><span class="wm"><b>পথরেখা</b><small>POTHREKHA</small></span></a>
+    <p>শেখো, বানাও, এগিয়ে যাও। সব রিসোর্স ফ্রি আর বৈধ।</p>
+    <a href="https://github.com/Poth-Rekha/poth-rekha.github.io" target="_blank" rel="noopener">GitHub</a>
+  </div></footer>
+
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-bg" data-close></div>
+    <div class="authcard" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="iconbtn modal-x" type="button" data-close aria-label="বন্ধ করো">✕</button>
+      <a class="logo" href="#" tabindex="-1"><svg><use href="#i-logo"/></svg><span class="wm"><b>পথরেখা</b><small>POTHREKHA</small></span></a>
+      <h2 id="authTitle">শুরু করো</h2>
+      <p class="sub">একটা ইউজারনেম আর পাসওয়ার্ড, ব্যস। যেকোনো ডিভাইস থেকে লগইন করা যাবে।</p>
+      <div class="atabs" role="tablist">
+        <button id="tabSignup" role="tab" aria-selected="true" type="button">নতুন অ্যাকাউন্ট</button>
+        <button id="tabLogin" role="tab" aria-selected="false" type="button">লগইন</button>
+      </div>
+      <form id="authForm" novalidate>
+        <label for="uName">ইউজারনেম<input id="uName" type="text" autocomplete="username" placeholder="যেমন: rafi_01" maxlength="20" autocapitalize="none" spellcheck="false"></label>
+        <label for="uPass">পাসওয়ার্ড<input id="uPass" type="password" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষর"></label>
+        <button class="btn gold" id="authBtn" type="submit" style="padding:12px">অ্যাকাউন্ট খোলো</button>
+        <div id="authMsg" class="authmsg" role="alert"></div>
+      </form>
+      <div id="modeNote" class="sync"></div>
+    </div>
+  </div>
 </div>
 
 <!-- ================= App ================= -->
 <div id="app" hidden>
   <header class="topbar gutter">
     <div class="container">
-      <a class="logo" href="#today" style="color:var(--brand)"><svg><use href="#i-logo"/></svg><span style="color:var(--ink)"><b>Pothrekha</b><small>পথরেখা</small></span></a>
+      <a class="logo" href="#today"><svg><use href="#i-logo"/></svg><span class="wm"><b>পথরেখা</b><small>POTHREKHA</small></span></a>
       <a class="pathpick" href="#paths" id="pathPick" title="পথ বদলাও"><i></i><span id="pathPickName"></span></a>
       <nav class="tabs" aria-label="পেজ">
         <a href="#today" data-v="today">আজকের কাজ</a>
@@ -999,13 +1295,32 @@ function setTab(m){authMode=m;$("tabLogin").setAttribute("aria-selected",String(
 $("tabLogin").onclick=()=>setTab("login");$("tabSignup").onclick=()=>setTab("signup");
 $("modeNote").textContent=ONLINE?"একই ইউজারনেম আর পাসওয়ার্ড দিয়ে যেকোনো ডিভাইস থেকে নিজের প্রগ্রেস দেখতে পারবে। Hack Log-এর পুরনো অ্যাকাউন্টও এখানে কাজ করবে।":"এই ব্রাউজারে অ্যাকাউন্ট আর প্রগ্রেস সেভ থাকে।";
 
-function showLanding(){$("landing").hidden=false;$("app").hidden=true;renderLanding();}
+function showLanding(){$("landing").hidden=false;$("app").hidden=true;closeAuth();renderLanding();}
+let lpSel=0;
 function renderLanding(){
-  $("heroChips").replaceChildren(...PATHS.map(p=>el("span",{class:"pchip",style:"--c:"+p.color},el("i",{}),p.name)));
-  $("stSessions").textContent=bnNum(PATHS.reduce((a,p)=>a+countSessions(p),0));
-  $("stTasks").textContent=bnNum(PATHS.reduce((a,p)=>a+countTasks(p),0));
-  $("previewGrid").replaceChildren(...PATHS.map(p=>pathCard(p,"landing")));
+  $("hsSessions").textContent=bnNum(PATHS.reduce((a,p)=>a+countSessions(p),0));
+  $("hsTasks").textContent=bnNum(PATHS.reduce((a,p)=>a+countTasks(p),0));
+  $("ptabs").replaceChildren(...PATHS.map((p,k)=>el("button",{type:"button",role:"tab",class:"ptab","aria-selected":String(k===lpSel),style:"--c:"+p.color,onclick:()=>{lpSel=k;renderLanding();}},el("i",{}),p.name)));
+  const p=PATHS[lpSel];
+  const stages=[1,2,3].map(st=>{const ph=p.phases.filter(x=>(x.s||1)===st&&!x.opt);return el("div",{class:"pp-stage"},
+    el("span",{class:"n"},"S"+st),
+    el("div",{},el("h4",{},STAGE_NAME[st]),el("p",{},p.stages[st]),el("div",{class:"pp-phases"},ph.map(x=>el("span",{},x.t)))));});
+  $("ppanel").style.setProperty("--c",p.color);
+  $("ppanel").replaceChildren(
+    el("div",{class:"pp-info"},
+      el("span",{class:"glyph"},icon("g-"+p.id)),
+      el("h3",{},p.name),el("div",{class:"en"},p.short.toUpperCase()+(p.brand?" · "+p.brand.toUpperCase():"")),
+      el("p",{},p.tagline),
+      el("p",{style:"font-size:14.5px"},el("b",{style:"color:var(--ink)"},"কার জন্য: "),p.forWho),
+      el("div",{class:"jobs"},p.jobs.map(j=>el("span",{},j))),
+      el("div",{class:"pp-meta"},el("div",{},el("b",{},bnNum(countSessions(p))),el("span",{},"সেশন")),el("div",{},el("b",{},bnNum(countTasks(p))),el("span",{},"কাজ")),el("div",{},el("b",{},p.time.replace("প্রায় ","")),el("span",{},"আনুমানিক সময়")))),
+    el("div",{class:"pp-stages"},stages,el("div",{class:"pp-cta"},el("button",{class:"btn gold",type:"button",onclick:()=>openAuth("signup")},"এই পথে শুরু করো →"))));
 }
+function openAuth(mode){setTab(mode||"signup");$("authModal").hidden=false;document.body.style.overflow="hidden";setTimeout(()=>$("uName").focus(),60);}
+function closeAuth(){const m=$("authModal");if(m)m.hidden=true;document.body.style.overflow="";}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-auth]");if(a){e.preventDefault();openAuth(a.dataset.auth);}if(e.target.closest("[data-close]"))closeAuth();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAuth();});
+
 function enterApp(username,raw){
   user=username;LS="pothrekha-v1:"+username;
   acct=normalizeAcct(raw!=null?raw:lget(LS,null));
@@ -1013,7 +1328,7 @@ function enterApp(username,raw){
   P=null;if(acct.active)usePath(acct.active);
   /* arriving from the old Hack Log link: open the cyber path */
   if(new URLSearchParams(location.search).get("path")==="cyber"&&!acct.active){usePath("cyber");}
-  $("whoName").textContent=username;$("landing").hidden=true;$("app").hidden=false;
+  closeAuth();$("whoName").textContent=username;$("landing").hidden=true;$("app").hidden=false;
   if(ONLINE){
     dbRef={set:obj=>rpc("hl_save",{p_token:token,p_state:obj}).catch(e=>{if(e.message==="invalid_session")forceLogout();throw e;})};
     setSync("অনলাইনে সেভ হচ্ছে · যেকোনো ডিভাইস থেকে লগইন করে দেখতে পারবে");
@@ -1062,7 +1377,7 @@ $("logoutBtn").addEventListener("click",async()=>{
     }
   }else{const u=lget("pothrekha-session",null);if(u&&lget("pothrekha-users",{})[u])return enterApp(u,null);}
   showLanding();
-  if(new URLSearchParams(location.search).get("path")==="cyber"){setTab("login");authMsg("");$("modeNote").textContent="Hack Log এখন Pothrekha-র অংশ। আগের ইউজারনেম আর পাসওয়ার্ড দিয়েই লগইন করো, সাইবারের প্রগ্রেস এখানে চলে আসবে।";}
+  if(new URLSearchParams(location.search).get("path")==="cyber"){openAuth("login");authMsg("");$("modeNote").textContent="Hack Log এখন Pothrekha-র অংশ। আগের ইউজারনেম আর পাসওয়ার্ড দিয়েই লগইন করো, সাইবারের প্রগ্রেস এখানে চলে আসবে।";}
 })();
 </script>
 </body>
