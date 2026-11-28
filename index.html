@@ -9,6 +9,11 @@
 <meta property="og:description" content="তোমার ক্যারিয়ারের পথরেখা। শূন্য থেকে প্রফেশনাল, পুরোপুরি ফ্রি।">
 <meta name="theme-color" content="#0E1726">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pothrekha">
+<script>try{var t=localStorage.getItem("pothrekha-theme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -26,12 +31,18 @@
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --r:14px;
 }
-@media (prefers-color-scheme:dark){:root{
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0A1019; --surface:#121A26; --sunk:#192333; --line:#253246; --line-soft:#1C2737;
   --ink:#E8EDF5; --muted:#9AA8BC; --faint:#6C7A90;
   --brand:#8B85FF; --brand-ink:#0B0A26; --brand-soft:#221F4A;
   --ok:#4ADE80; --ok-soft:#113024; --info:#8AB4F8; --info-soft:#17263E; --warn:#F0C35A; --warn-soft:#33280E;
   --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -16px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0A1019; --surface:#121A26; --sunk:#192333; --line:#253246; --line-soft:#1C2737;
+  --ink:#E8EDF5; --muted:#9AA8BC; --faint:#6C7A90;
+  --brand:#8B85FF; --brand-ink:#0B0A26; --brand-soft:#221F4A;
+  --ok:#4ADE80; --ok-soft:#113024; --info:#8AB4F8; --info-soft:#17263E; --warn:#F0C35A; --warn-soft:#33280E;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px -16px rgba(0,0,0,.7); color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
@@ -222,6 +233,35 @@ a.go svg{width:13px;height:13px;flex:none}
 .startrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .startrow input{width:auto}
 
+/* Theme toggle, install */
+.iconbtn{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:inline-grid;place-items:center;padding:0;color:var(--ink);flex:none}
+.iconbtn:hover{border-color:var(--faint)}
+.iconbtn svg{width:18px;height:18px}
+.ico-sun{display:none}
+:root[data-theme="dark"] .ico-sun{display:block}:root[data-theme="dark"] .ico-moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ico-sun{display:block}:root:not([data-theme="light"]) .ico-moon{display:none}}
+/* Streak & badges */
+.streak{display:flex;align-items:center;gap:14px}
+.flame{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#FDBA74,#F97316 60%,#DC2626);color:#fff;flex:none;box-shadow:0 8px 20px -8px #F97316}
+.flame.off{background:var(--sunk);color:var(--faint);box-shadow:none}
+.flame svg{width:28px;height:28px}
+.streak b{font-family:var(--f-display);font-size:26px;line-height:1}
+.streak span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.week{display:flex;gap:5px;margin-top:12px}
+.week i{flex:1;height:30px;border-radius:8px;background:var(--sunk);display:grid;place-items:center;font-style:normal;font-size:10.5px;color:var(--faint);font-family:var(--f-mono)}
+.week i.on{background:color-mix(in srgb,#F97316 22%,var(--surface));color:#C2410C;font-weight:600}
+.badges{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:14px}
+.badge{aspect-ratio:1;border-radius:12px;display:grid;place-items:center;background:var(--sunk);color:var(--faint);border:0;padding:0;position:relative}
+.badge svg{width:22px;height:22px}
+.badge.on{background:color-mix(in srgb,var(--c) 18%,var(--surface));color:var(--c)}
+.badgeinfo{font-size:12.5px;color:var(--muted);margin:10px 0 0;min-height:1.3em}
+/* Notes */
+.notes textarea{width:100%;min-height:110px;resize:vertical;font:inherit;font-size:14.5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);line-height:1.6}
+.notes textarea:focus{outline:2px solid color-mix(in srgb,var(--pc) 45%,transparent);border-color:var(--pc)}
+.notes .sync{margin-top:6px}
+.certbtn{margin-top:10px;align-self:flex-start}
+/* Confetti */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
 /* Videos */
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .vcard{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);min-width:0}
@@ -320,6 +360,15 @@ a.go svg{width:13px;height:13px;flex:none}
   <symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h12M9 12h12M9 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></g></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></g></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 3.5-1.5 5-1.5 7.5 0 1.4 1 2.5 2.3 2.5 1.6 0 2.4-1.3 2.2-3 2.3 1.6 4 4.3 4 7.2A7 7 0 0 1 5 16.2C5 11.4 9.3 8.4 12 2z"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></g></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></g></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m16 8-2 6-6 2 2-6z"/></g></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></g></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></symbol>
   <symbol id="g-cyber" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></g></symbol>
@@ -334,7 +383,7 @@ a.go svg{width:13px;height:13px;flex:none}
   <header class="lhero gutter">
     <svg class="route" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 520 C 200 520, 260 360, 470 380 S 760 520, 880 300 S 1080 80, 1240 120" fill="none" stroke="var(--brand)" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/></svg>
     <div class="container">
-      <nav class="lnav"><a class="logo" href="#" style="color:var(--brand)"><svg><use href="#i-logo"/></svg><span style="color:var(--ink)"><b>Pothrekha</b><small>পথরেখা</small></span></a><a class="btn" href="#paths-preview">সব পথ দেখো</a></nav>
+      <nav class="lnav"><a class="logo" href="#" style="color:var(--brand)"><svg><use href="#i-logo"/></svg><span style="color:var(--ink)"><b>Pothrekha</b><small>পথরেখা</small></span></a><span style="display:flex;gap:8px;align-items:center"><button class="iconbtn themebtn" type="button" aria-label="লাইট বা ডার্ক মোড"><svg class="ico-moon"><use href="#i-moon"/></svg><svg class="ico-sun"><use href="#i-sun"/></svg></button><a class="btn" href="#paths-preview">সব পথ দেখো</a></span></nav>
       <div class="lgrid">
         <div>
           <div class="eyebrow">Zero → Professional · 100% Free</div>
@@ -389,6 +438,7 @@ a.go svg{width:13px;height:13px;flex:none}
         <a href="#glossary" data-v="glossary">শব্দকোষ</a>
         <a href="#guide" data-v="guide">গাইড</a>
       </nav>
+      <button class="iconbtn themebtn" type="button" aria-label="লাইট বা ডার্ক মোড"><svg class="ico-moon"><use href="#i-moon"/></svg><svg class="ico-sun"><use href="#i-sun"/></svg></button>
       <div class="userchip"><b id="whoName"></b><button id="logoutBtn" class="linkbtn" type="button">লগআউট</button></div>
     </div>
   </header>
@@ -411,9 +461,11 @@ a.go svg{width:13px;height:13px;flex:none}
               <div class="cal" id="cal"></div>
               <div class="legend"><span><i style="background:var(--ok)"></i>শেষ</span><span><i style="background:var(--pc)"></i>চলমান</span><span><i style="background:var(--sunk)"></i>সামনে</span><span><i style="background:repeating-linear-gradient(135deg,var(--bg) 0 2px,var(--faint) 2px 3px)"></i>ছুটি</span></div>
             </div>
+            <div class="card" id="achCard"></div>
             <div class="card settings">
               <label for="startDate">শুরুর তারিখ<input type="date" id="startDate"></label>
               <div><div style="font-size:13px;color:var(--muted);margin-bottom:5px">ছুটির দিন (এই দিনে কাজ বসবে না)</div><div class="restdays" id="restDays"></div></div>
+              <button class="btn installbtn" type="button" hidden><svg><use href="#i-download"/></svg>ফোনে অ্যাপ হিসেবে ইনস্টল করো</button>
               <div class="sync" id="sync"></div>
             </div>
           </aside>
@@ -444,6 +496,8 @@ a.go svg{width:13px;height:13px;flex:none}
         <div class="guide">
           <div class="card"><h3>সাইটটা কীভাবে চলে</h3><ul><li>"শুরু করো" চাপলে সেদিন Day 1।</li><li>প্রতিদিন "আজকের কাজ"-এ সেদিনের সেশন আসবে। কাজ শেষ হলে টিক দাও।</li><li>সেশনের সব কাজে টিক দিলে সেটা ✓ হবে, আর পরেরটা ক্যালেন্ডারের পরের তারিখে চলে যাবে।</li><li>কোনো দিন কাজ না করলে কিছু হারাবে না। বাকিগুলো নিজে থেকে সামনে সরে যাবে।</li><li>উপরের রঙিন বাটনে চাপলে পথ বদলানো যায়। প্রতিটা পথের প্রগ্রেস আলাদা থাকে।</li></ul></div>
           <div class="card"><h3>একদম নতুন? ভিডিও দিয়ে শুরু করো</h3><ul><li>প্রতিটা পথের শুরুতে <b>"একদম শুরুর আগে"</b> ফেজ আছে: কম্পিউটারের বেসিক, টাইপিং, কীভাবে শিখতে হয়, টেক ইংরেজি আর CS50। আগে থেকে জানা থাকলে রোডম্যাপ পেজ থেকে বাদ দিতে পারো।</li><li>প্রতিটা সেশনে <b>"ভিডিও দেখে শেখো"</b> অংশ আছে। সেখানে ফ্রি পূর্ণাঙ্গ কোর্স সাইটের ভেতরেই চালানো যায়, আর বাংলা ভিডিও খোঁজার বাটনও আছে।</li><li>লম্বা লেখা পড়তে ভালো না লাগলে আগে ভিডিও দেখো, তারপর হাতে-কলমের কাজগুলো করো।</li><li>সব রিসোর্স ফ্রি। কোথাও টাকা লাগলে সেখানে আগে থেকেই পরিষ্কার লেখা আছে, আর ফ্রি বিকল্পও দেওয়া আছে।</li></ul></div>
+          <div class="card"><h3>ফোনে অ্যাপের মতো ব্যবহার করো</h3><ul><li><b>Android (Chrome):</b> সাইট খুলে ডান পাশের ⋮ মেনু → <b>Install app</b> বা <b>Add to Home screen</b>। আজকের কাজ পেজে "অ্যাপ হিসেবে ইনস্টল করো" বাটনও আসতে পারে।</li><li><b>iPhone (Safari):</b> নিচের Share বাটন → <b>Add to Home Screen</b>।</li><li>তারপর হোম স্ক্রিনে Pothrekha আইকন থাকবে, খুললে সাধারণ অ্যাপের মতো চলবে।</li></ul></div>
+          <div class="card"><h3>স্ট্রিক, অর্জন আর সার্টিফিকেট</h3><ul><li>যেদিন অন্তত একটা কাজে টিক দেবে, সেদিন স্ট্রিকে যোগ হবে। টানা যত দিন, তত বড় 🔥।</li><li>প্রথম সেশন, ১০ সেশন আর ৭ দিনের স্ট্রিকের মতো মাইলফলকে ব্যাজ পাবে।</li><li>কোনো Stage শেষ হলে রোডম্যাপ পেজ থেকে নিজের নামে সার্টিফিকেট ছবি নামাতে পারবে। এটা নিজের শেখার রেকর্ড, LinkedIn-এ শেয়ার করার মতো।</li><li>প্রতিটা সেশনে "আমার নোট" অংশে নিজের নোট লিখে রাখতে পারবে। নোট শুধু তুমি দেখতে পাও।</li></ul></div>
           <div class="card"><h3>কতদিন লাগবে, সত্যি কথা</h3><p>প্রতিটা সেশনের উপরে আনুমানিক সময় লেখা আছে, আর ক্যালেন্ডার সেই হিসাবেই কাজ বসায়। প্রতিদিন ২ ঘণ্টা দিলে বেশিরভাগ পথে প্রফেশনাল পর্যায়ে যেতে ৮ থেকে ১৫ মাস লাগে। বাস্তবে পরীক্ষা, ছুটি আর আটকে যাওয়ার দিন আসবে, তাই একটু বেশি লাগাই স্বাভাবিক। নিয়মিত লেগে থাকাটাই আসল।</p></div>
           <div class="card"><h3>কী কী লাগবে</h3><ul><li>একটা পিসি বা ল্যাপটপ। ৮ GB RAM হলে ভালো, ৪ GB-তেও শুরু করা যায়।</li><li>ইন্টারনেট সংযোগ</li><li>নোট রাখার একটা জায়গা</li><li>দিনে ১.৫ থেকে ২ ঘণ্টা</li></ul><p style="margin-top:8px">সব রিসোর্স ফ্রি। কোথাও টাকা লাগলে সেখানে আগেই পরিষ্কার লেখা আছে।</p></div>
           <div class="card"><h3>প্রতিটা সেশন কীভাবে পড়বে</h3><ul><li><b>কেন শিখছ</b>: আজকের বিষয় কেন দরকার।</li><li><b>আজকের কাজ</b>: প্রতিটা কাজের নিচে "কী হচ্ছে" ব্যাখ্যা আর সরাসরি লিংক।</li><li><b>শব্দকোষ</b>: আজকের নতুন শব্দগুলোর মানে।</li><li><b>কীভাবে ঠেকানো হয় / ভালো অনুশীলন</b>: কিছু সেশনে থাকে, ইন্টারভিউতে খুব কাজে লাগে।</li></ul></div>
@@ -593,7 +647,7 @@ function render(){
   $("sDays").textContent=bnNum(dd)+"/"+bnNum(DAYS.length);$("sTasks").textContent=bnNum(pct)+"%";$("sBar").style.width=pct+"%";
   const last=SPANS[DAYS[DAYS.length-1].id]||[];
   $("sEta").textContent=state.start&&last.length?parse(last[last.length-1]).toLocaleDateString("bn-BD",{month:"short",year:"numeric"}):"—";
-  if(!$("v-today").hidden){if(!state.start&&!peek)renderWelcome();else renderDay(sched,cur);renderCal(sched,cur);renderSettings();}
+  if(!$("v-today").hidden){if(!state.start&&!peek)renderWelcome();else renderDay(sched,cur);renderCal(sched,cur);renderSettings();renderAch();}
   if(!$("v-roadmap").hidden)renderRoadmap(sched,cur);
   if(!$("v-glossary").hidden)renderGlossary();
 }
@@ -642,6 +696,7 @@ function renderDay(sched,cur){
     videoBlock(d,ph),
     el("div",{class:"block"},el("h3",{},icon("i-list"),"আজকের কাজ"),list)];
   if(d.terms&&d.terms.length)blocks.push(el("div",{class:"block"},el("h3",{},icon("i-book"),"আজকের শব্দকোষ"),el("div",{class:"terms"},d.terms.map(x=>el("div",{class:"term"},el("b",{},x[0]),el("span",{},x[1]))))));
+  blocks.push(notesBlock(d));
   if(d.fix)blocks.push(el("div",{class:"block"},el("h3",{},icon("i-shield"),P.id==="cyber"?"কীভাবে ঠেকানো হয়":"ভালো অনুশীলন"),el("p",{class:"fix"},d.fix)));
   blocks.push(el("div",{class:"dayfoot"},
     el("div",{style:"display:flex;gap:8px"},
@@ -703,7 +758,7 @@ function renderRoadmap(sched,cur){
   let lastStage=0;
   $("timeline").replaceChildren(...PHASES.flatMap((ph,pi)=>{
     const ds=DAYS.filter(d=>d.pi===pi),dn=ds.filter(isDone).length,out=[],st=ph.s||1;
-    if(st!==lastStage){lastStage=st;const sd=DAYS.filter(d=>(PHASES[d.pi].s||1)===st);out.push(el("div",{class:"stagehead"},el("span",{class:"mono"},"STAGE "+st),el("h2",{},STAGE_NAME[st]),el("p",{},P.stages[st]+" "+bnNum(sd.filter(isDone).length)+"/"+bnNum(sd.length)+" সেশন শেষ।")));}
+    if(st!==lastStage){lastStage=st;const sd=DAYS.filter(d=>(PHASES[d.pi].s||1)===st);const allDone=sd.every(isDone)&&sd.some(d=>state.completedOn[d.id]);out.push(el("div",{class:"stagehead"},el("span",{class:"mono"},"STAGE "+st),el("h2",{},STAGE_NAME[st]),el("p",{},P.stages[st]+" "+bnNum(sd.filter(isDone).length)+"/"+bnNum(sd.length)+" সেশন শেষ।"),allDone?el("button",{class:"btn path certbtn",onclick:()=>certificate(st)},icon("i-award"),"Stage "+st+" সার্টিফিকেট নামাও"):null));}
     out.push(el("div",{class:"phase"},
       el("div",{class:"node"},el("b",{},ph.k),el("i",{})),
       el("div",{class:"body"},
@@ -792,20 +847,127 @@ function renderGlossary(){
 }
 $("gq").addEventListener("input",renderGlossary);
 
+/* ---------- Streak & badges ---------- */
+function markActive(){const t=todayStr();acct.activity=acct.activity||[];if(!acct.activity.includes(t)){acct.activity.push(t);if(acct.activity.length>400)acct.activity=acct.activity.slice(-400);}}
+function streak(){
+  const set=new Set(acct.activity||[]);let d=todayStr();if(!set.has(d))d=addDays(d,-1);let n=0;
+  while(set.has(d)){n++;d=addDays(d,-1);}return n;
+}
+function allPathStats(){
+  let tasks=0,sessions=0,started=0,stages=[];
+  for(const p of PATHS){const st=acct.paths[p.id];if(!st)continue;
+    const t=Object.keys(st.done||{}).filter(k=>st.done[k]).length;tasks+=t;sessions+=Object.keys(st.completedOn||{}).length;if(st.start||t)started++;
+    for(const s of [1,2,3]){const ph=p.phases.filter(x=>(x.s||1)===s);if(!ph.length)continue;
+      const ok=ph.every(x=>(st.skip&&st.skip[x.k])||x.days.every((_,di)=>(st.completedOn||{})[x.k+"."+(di+1)]));
+      const any=ph.some(x=>!(st.skip&&st.skip[x.k]));if(ok&&any)stages.push(s);}}
+  return {tasks,sessions,started,stages};
+}
+const BADGES=[
+  {id:"t1",ic:"i-check",c:"#16A34A",n:"প্রথম পদক্ষেপ",h:"প্রথম কাজে টিক দাও",ok:s=>s.tasks>=1},
+  {id:"s1",ic:"i-star",c:"#EAB308",n:"প্রথম সেশন",h:"একটা পুরো সেশন শেষ করো",ok:s=>s.sessions>=1},
+  {id:"s10",ic:"i-star",c:"#F59E0B",n:"১০ সেশন",h:"মোট ১০টা সেশন শেষ করো",ok:s=>s.sessions>=10},
+  {id:"s50",ic:"i-star",c:"#EA580C",n:"৫০ সেশন",h:"মোট ৫০টা সেশন শেষ করো",ok:s=>s.sessions>=50},
+  {id:"k3",ic:"i-flame",c:"#F97316",n:"৩ দিনের স্ট্রিক",h:"টানা ৩ দিন কাজ করো",ok:s=>s.best>=3},
+  {id:"k7",ic:"i-flame",c:"#EF4444",n:"৭ দিনের স্ট্রিক",h:"টানা ৭ দিন কাজ করো",ok:s=>s.best>=7},
+  {id:"k30",ic:"i-bolt",c:"#DC2626",n:"৩০ দিনের স্ট্রিক",h:"টানা ৩০ দিন কাজ করো",ok:s=>s.best>=30},
+  {id:"g1",ic:"i-award",c:"#4F46E5",n:"বিগিনার",h:"যেকোনো পথের Stage 1 শেষ করো",ok:s=>s.stages.includes(1)},
+  {id:"g2",ic:"i-award",c:"#7C3AED",n:"ইন্টারমিডিয়েট",h:"যেকোনো পথের Stage 2 শেষ করো",ok:s=>s.stages.includes(2)},
+  {id:"g3",ic:"i-award",c:"#C026D3",n:"প্রফেশনাল",h:"যেকোনো পথের Stage 3 শেষ করো",ok:s=>s.stages.includes(3)}
+];
+function checkBadges(){
+  if(!user)return;const s=allPathStats();s.best=Math.max(acct.bestStreak||0,streak());acct.bestStreak=s.best;
+  acct.badges=acct.badges||{};const fresh=[];
+  for(const b of BADGES)if(!acct.badges[b.id]&&b.ok(s)){acct.badges[b.id]=todayStr();fresh.push(b);}
+  if(fresh.length)setTimeout(()=>toast("🏅 নতুন অর্জন: "+fresh.map(b=>b.n).join(", ")),900);
+}
+function renderAch(){
+  const n=streak(),today=(acct.activity||[]).includes(todayStr()),box=$("achCard");if(!box)return;
+  const week=[];for(let k=6;k>=0;k--){const d=addDays(todayStr(),-k);week.push(el("i",{class:(acct.activity||[]).includes(d)?"on":"",title:fmtLong(d)},BN_DOW[parse(d).getDay()].slice(0,1)));}
+  const info=el("p",{class:"badgeinfo"},bnNum(Object.keys(acct.badges||{}).length)+"/"+bnNum(BADGES.length)+" অর্জন। কোনো ব্যাজে চাপলে দেখাবে কীভাবে পাবে।");
+  box.replaceChildren(
+    el("div",{class:"streak"},el("span",{class:"flame"+(n?"":" off")},icon("i-flame")),el("div",{},el("b",{},bnNum(n)+" দিন"),el("span",{},n?(today?"টানা কাজ করছ। দারুণ! 🔥":"আজ একটা কাজ করলেই স্ট্রিক বাড়বে"):"আজ একটা কাজে টিক দিয়ে স্ট্রিক শুরু করো"))),
+    el("div",{class:"week"},week),
+    el("div",{class:"badges"},BADGES.map(b=>{const on=!!(acct.badges||{})[b.id];return el("button",{type:"button",class:"badge"+(on?" on":""),style:"--c:"+b.c,title:b.n,"aria-label":b.n+(on?" (পেয়েছ)":""),onclick:()=>{info.textContent=(on?"✓ "+b.n+": পেয়েছ "+fmtShort(acct.badges[b.id]):b.n+": "+b.h);}},icon(b.ic));})),
+    info);
+}
+
+/* ---------- Confetti (small, respects reduced motion) ---------- */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=el("canvas",{id:"confetti"});document.body.append(c);const x=c.getContext("2d");
+  const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";
+  const cols=[P?P.color:"#4F46E5","#F97316","#EAB308","#16A34A","#EC4899","#0EA5E9"];
+  const ps=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.35,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.025-H*.005,r:(4+Math.random()*5)*devicePixelRatio,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
+  const t0=performance.now();
+  (function f(t){const k=(t-t0)/1800;x.clearRect(0,0,W,H);
+    for(const p of ps){p.vy+=H*.0009;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;x.save();x.globalAlpha=Math.max(0,1-k);x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore();}
+    if(k<1)requestAnimationFrame(f);else c.remove();})(t0);
+}
+
+/* ---------- Notes ---------- */
+let noteT;
+function notesBlock(d){
+  const ta=el("textarea",{id:"note-"+d.id,placeholder:"এই সেশনে কী শিখলে, কোথায় আটকালে, কোন কমান্ড কাজ করল, এখানে লিখে রাখো। শুধু তুমি দেখতে পাবে।",maxlength:"4000"});
+  ta.value=(state.notes||{})[d.id]||"";const st=el("div",{class:"sync"},ta.value?"সেভ করা আছে":"");
+  ta.addEventListener("input",()=>{st.textContent="লিখছ…";clearTimeout(noteT);noteT=setTimeout(()=>{state.notes=Object.assign({},state.notes||{});if(ta.value.trim())state.notes[d.id]=ta.value;else delete state.notes[d.id];
+    if(LS)lset(LS,acct);if(dbRef){clearTimeout(saveTimer);saveTimer=setTimeout(saveRemote,300);}st.textContent="সেভ হয়েছে ✓";},700);});
+  return el("div",{class:"block notes"},el("h3",{},icon("i-note"),"আমার নোট"),ta,st);
+}
+
+/* ---------- Stage certificate (PNG) ---------- */
+async function certificate(stage){
+  try{await document.fonts.ready;}catch(e){}
+  const W=2000,H=1414,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const col=P.color,sd=DAYS.filter(d=>(PHASES[d.pi].s||1)===stage),dates=sd.map(d=>state.completedOn[d.id]).filter(Boolean).sort();
+  x.fillStyle="#FBFBFD";x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,col);g.addColorStop(1,"#4F46E5");
+  x.fillStyle=g;x.fillRect(0,0,W,26);x.fillRect(0,H-26,W,26);
+  x.strokeStyle="#E3E6EE";x.lineWidth=4;x.strokeRect(70,70,W-140,H-140);
+  x.setLineDash([2,22]);x.lineCap="round";x.strokeStyle=col;x.lineWidth=8;x.beginPath();x.moveTo(150,H-200);x.bezierCurveTo(520,H-200,640,H-300,1000,H-280);x.bezierCurveTo(1360,H-260,1480,H-330,1850,H-340);x.stroke();x.fillStyle=col;x.beginPath();x.arc(150,H-200,12,0,7);x.fill();x.beginPath();x.arc(1850,H-340,16,0,7);x.fill();x.fillStyle="#FBFBFD";x.beginPath();x.arc(1850,H-340,7,0,7);x.fill();x.setLineDash([]);
+  x.globalAlpha=.06;x.fillStyle=col;x.beginPath();x.arc(W-260,260,420,0,7);x.fill();x.globalAlpha=1;
+  x.textAlign="center";x.fillStyle="#0E1726";
+  x.font="700 54px Sora, sans-serif";x.fillText("Pothrekha",W/2,230);
+  x.font="500 34px 'Hind Siliguri', sans-serif";x.fillStyle="#55627A";x.fillText("পথরেখা · শূন্য থেকে প্রফেশনাল",W/2,285);
+  x.font="600 30px 'JetBrains Mono', monospace";x.fillStyle=col;x.fillText("CERTIFICATE OF COMPLETION · STAGE "+stage,W/2,420);
+  x.font="500 40px 'Hind Siliguri', sans-serif";x.fillStyle="#55627A";x.fillText("এই মর্মে জানানো যাচ্ছে যে",W/2,520);
+  x.font="800 120px Sora, 'Hind Siliguri', sans-serif";x.fillStyle="#0E1726";x.fillText(user,W/2,670);
+  x.font="500 44px 'Hind Siliguri', sans-serif";x.fillStyle="#3A465C";
+  x.fillText(P.name+" পথের Stage "+stage+" ("+STAGE_NAME[stage]+") সফলভাবে শেষ করেছে",W/2,790);
+  x.font="400 34px 'Hind Siliguri', sans-serif";x.fillStyle="#55627A";
+  x.fillText(bnNum(sd.length)+"টা সেশন · "+bnNum(sd.reduce((a,d)=>a+d.tasks.length,0))+"টা হাতে-কলমের কাজ"+(dates.length?" · "+fmtShort(dates[0])+" থেকে "+fmtShort(dates[dates.length-1]):""),W/2,860);
+  x.font="600 34px 'Hind Siliguri', sans-serif";x.fillStyle="#0E1726";x.fillText("তারিখ: "+parse(todayStr()).toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"}),W/2,1010);
+  x.font="400 26px 'Hind Siliguri', sans-serif";x.fillStyle="#8592A8";
+  x.fillText("এটা Pothrekha-তে নিজের শেখার রেকর্ড, কোনো প্রাতিষ্ঠানিক সনদ নয়। · poth-rekha.github.io",W/2,H-130);
+  const a=el("a",{href:c.toDataURL("image/png"),download:"Pothrekha-"+P.id+"-stage"+stage+"-"+user+".png"});document.body.append(a);a.click();a.remove();
+  toast("সার্টিফিকেট নামানো হয়েছে");
+}
+
+/* ---------- Theme ---------- */
+function effectiveDark(){const t=document.documentElement.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;}
+document.querySelectorAll(".themebtn").forEach(b=>b.addEventListener("click",()=>{const t=effectiveDark()?"light":"dark";document.documentElement.setAttribute("data-theme",t);lset("pothrekha-theme",t);}));
+
+/* ---------- Install as an app (PWA) ---------- */
+let installEvt=null;
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();installEvt=e;document.querySelectorAll(".installbtn").forEach(b=>b.hidden=false);});
+document.querySelectorAll(".installbtn").forEach(b=>b.addEventListener("click",async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice;}catch(e){}installEvt=null;document.querySelectorAll(".installbtn").forEach(x=>x.hidden=true);}));
+
 /* ---------- Actions & sync ---------- */
 function toggle(d,i){
   const key=d.id+"-"+i;
   if(!state.start)state.start=todayStr();
-  if(state.done[key])delete state.done[key];else state.done[key]=true;
+  if(state.done[key])delete state.done[key];else{state.done[key]=true;markActive();}
   const all=doneCount(d)===d.tasks.length;
   if(all&&!isDone(d)){
-    state.completedOn[d.id]=todayStr();const nx=currentDay();
+    state.completedOn[d.id]=todayStr();const nx=currentDay();confetti();
+    const st=PHASES[d.pi].s||1,sd=DAYS.filter(x=>(PHASES[x.pi].s||1)===st);
+    if(sd.every(isDone))setTimeout(()=>toast("🎉 Stage "+st+" ("+STAGE_NAME[st]+") শেষ! রোডম্যাপ পেজ থেকে সার্টিফিকেট নামাতে পারবে।"),2600);
     if(nx){const sc=schedule();toast("Day "+d.n+" শেষ ✓ পরের: "+nx.t+" ("+fmtShort(sc[nx.id])+")");selected=nx.id;viewMonth=null;peek=false;setTimeout(()=>window.scrollTo({top:0,behavior:"smooth"}),50);}
     else toast("পুরো পথ শেষ! তুমি এখন প্রফেশনাল পর্যায়ে। নিয়মিত প্র্যাকটিস চালিয়ে যাও।");
   }else if(!all&&isDone(d))delete state.completedOn[d.id];
   commit();
 }
-function commit(){if(LS)lset(LS,acct);render();if(dbRef){clearTimeout(saveTimer);saveTimer=setTimeout(saveRemote,700);}}
+function commit(){checkBadges();if(LS)lset(LS,acct);render();if(dbRef){clearTimeout(saveTimer);saveTimer=setTimeout(saveRemote,700);}}
 let saving=false,pending=false;
 async function saveRemote(){
   if(saving){pending=true;return;}const body=JSON.stringify(acct);if(body===lastSaved)return;saving=true;

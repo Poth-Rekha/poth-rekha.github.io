@@ -1,0 +1,16 @@
+{
+  "name": "Pothrekha · পথরেখা",
+  "short_name": "Pothrekha",
+  "description": "শূন্য থেকে প্রফেশনাল: ফ্রি ক্যারিয়ার রোডম্যাপ",
+  "lang": "bn",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F5F9",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
