@@ -7,10 +7,10 @@
 | Path | Sessions | What you become |
 |---|---|---|
 | Cyber Security (Hack Log) | 144 | SOC Analyst, Penetration Tester, AppSec Engineer |
-| AI & Machine Learning | 26 | ML Engineer, AI Engineer, Computer Vision / NLP Engineer |
-| Data Science & Analytics | 32 | Data Analyst, BI Analyst, Data Scientist |
-| Web Development | 30 | Frontend, Backend, Full-stack Developer |
-| Cloud & DevOps | 24 | DevOps Engineer, Cloud Engineer, SRE |
+| AI & Machine Learning | 71 | ML Engineer, AI Engineer, Computer Vision / NLP Engineer |
+| Data Science & Analytics | 48 | Data Analyst, BI Analyst, Data Scientist |
+| Web Development | 46 | Frontend, Backend, Full-stack Developer |
+| Cloud & DevOps | 37 | DevOps Engineer, Cloud Engineer, SRE |
 
 ## How it works
 

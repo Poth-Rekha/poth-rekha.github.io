@@ -25,9 +25,9 @@ const V={
 };
 window.VIDEOS={
   cyber:{P0:[V.net],P1:[V.linux],P2:[V.hack],P3:[V.hack],P4:[V.hack],P8:[V.net],P9:[V.python,V.git],P11:[V.hack,V.linux],P14:[V.aws]},
-  ml:{M0:[V.nn],M1:[V.python,V.ml1],M2:[V.micro,V.sk],M3:[V.gpt]},
-  ds:{D0:[V.da],D1:[V.sql,V.pyda],D2:[V.da],D3:[V.ml1,V.sk],D4:[V.sql]},
-  web:{W0:[V.html],W1:[V.js,V.git],W2:[V.react],W4:[V.react]},
-  devops:{O0:[V.linux,V.net],O1:[V.git,V.python],O2:[V.docker],O3:[V.aws,V.k8s],O4:[V.k8s]}
+  ml:{MA:[V.nn],MB:[V.python],MC:[V.ml1,V.sk],MD:[V.nn,V.micro],ME:[V.gpt]},
+  ds:{DA:[V.da],DB:[V.sql],DC:[V.pyda],DD:[V.da],DF:[V.ml1,V.sk],DG:[V.sql]},
+  web:{WA:[V.html],WB:[V.html],WC:[V.js],WD:[V.git,V.react],WF:[V.react]},
+  devops:{OA:[V.linux],OB:[V.net],OC:[V.git,V.python],OD:[V.docker],OE:[V.aws,V.k8s]}
 };
 })();

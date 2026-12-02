@@ -489,6 +489,32 @@ a.go svg{width:13px;height:13px;flex:none}
 
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:11px 18px;border-radius:12px;font-size:14px;max-width:calc(100% - 32px);z-index:40;box-shadow:var(--shadow)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.rsteps{display:flex;gap:6px;padding:12px 32px;border-bottom:1.5px dashed var(--line);overflow-x:auto;scrollbar-width:none}
+.rsteps a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:99px;background:var(--sunk);color:var(--ink);font-size:14px;text-decoration:none;white-space:nowrap}
+.rsteps a i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--surface);font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--pc);border:1.5px solid color-mix(in srgb,var(--pc) 40%,var(--line))}
+.rsteps a.ok i{background:var(--ok);border-color:var(--ok);color:#fff}.rsteps a i svg{width:13px;height:13px}
+.rsteps a:hover{background:color-mix(in srgb,var(--pc) 12%,var(--sunk))}
+.block h3 .snum{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--pc);color:#fff;font-family:var(--f-mono);font-size:13px;font-weight:700}
+.block h3 .ssub{margin-left:auto;font-family:var(--f-mono);font-size:12.5px;font-weight:500;color:var(--muted)}
+.sublabel{margin:18px 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:var(--f-mono)}
+#s-read,#s-watch,#s-do,#s-check{scroll-margin-top:84px}
+.qq{border:1.5px solid var(--line-soft);border-radius:16px;padding:16px 18px;margin-top:12px;background:var(--surface)}
+.qq.right{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:var(--ok-soft)}
+.qh{display:flex;gap:10px;align-items:baseline;font-weight:600}.qh .mono{font-size:12px;color:var(--pc)}
+.qq blockquote{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--pc);background:var(--bg);border-radius:0 10px 10px 0;font-size:15px}
+.qo{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-top:12px}
+.qo button{display:flex;gap:10px;align-items:flex-start;text-align:left;font:inherit;font-size:14.5px;line-height:1.5;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.qo button:hover:not(:disabled){border-color:var(--pc)}
+.qo button i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--sunk);font-style:normal;font-size:12px}
+.qo button.y{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}.qo button.y i{background:var(--ok);color:#fff}
+.qo button.n{border-color:#C8433A;background:color-mix(in srgb,#C8433A 10%,var(--surface))}.qo button.n i{background:#C8433A;color:#fff}
+.qo button:disabled{cursor:default}
+.qmsg{margin-top:8px;font-size:13.5px;color:#C8433A}
+.donecard{display:flex;gap:16px;align-items:flex-start;background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.donecard .dc-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--ok);color:#fff}.donecard .dc-ic svg{width:22px;height:22px}
+.donecard b{font-family:var(--f-display);font-size:19px}.donecard p{margin:4px 0 12px;color:var(--muted)}
+.pace button{flex:1}
+@media (max-width:640px){.rsteps{padding:10px 16px}.qo{grid-template-columns:1fr}}
 /* ============ Redesign layer for the app ============ */
 body{background:var(--bg)}
 h1,h2,h3,h4{font-family:var(--f-display);letter-spacing:-.015em}
@@ -676,7 +702,7 @@ a.go{border-radius:99px}
       <div class="faq">
         <details><summary>সত্যিই সব ফ্রি?</summary><p>হ্যাঁ। Pothrekha-তে কোনো টাকা লাগে না, আর সব রিসোর্স ফ্রি। শুধু কিছু ঐচ্ছিক সার্টিফিকেশন পরীক্ষায় খরচ আছে, সেটা আগেই পরিষ্কার লেখা থাকে আর ফ্রি বিকল্পও দেওয়া থাকে।</p></details>
         <details><summary>কিছুই জানি না, পারব?</summary><p>পারবে। প্রতিটা পথের শুরুতে "একদম শুরুর আগে" অংশ আছে: কম্পিউটারের বেসিক, টাইপিং আর কীভাবে নিজে শিখতে হয়।</p></details>
-        <details><summary>কতদিন লাগবে?</summary><p>দিনে ২ ঘণ্টা দিলে বেশিরভাগ পথে প্রফেশনাল পর্যায়ে যেতে ৮ থেকে ১৫ মাস। ক্যালেন্ডার প্রতিটা সেশনের সময় ধরে হিসাব করে দেখায়।</p></details>
+        <details><summary>কতদিন লাগবে?</summary><p>দিনে ২ ঘণ্টা দিলে বেশিরভাগ পথে প্রফেশনাল পর্যায়ে যেতে ৬ থেকে ১২ মাস। ক্যালেন্ডার প্রতিটা সেশনের সময় ধরে হিসাব করে দেখায়, আর তুমি যত দ্রুত এগোবে ক্যালেন্ডারও তত এগিয়ে আসবে। কোনো দিনের তালা নেই।</p></details>
         <details><summary>ইংরেজি ভালো না, সমস্যা?</summary><p>সব ব্যাখ্যা বাংলায়। ভিডিওগুলো বেশিরভাগ ইংরেজিতে, তবে সাবটাইটেল থাকে, আর প্রতিটা সেশনে বাংলা ভিডিও খোঁজার বাটন আছে।</p></details>
         <details><summary>ফোনে চলবে?</summary><p>চলবে, আর অ্যাপের মতো ইনস্টলও করা যায়। তবে হাতে-কলমের অনেক কাজের জন্য একটা কম্পিউটার লাগবে।</p></details>
         <details><summary>সার্টিফিকেটটা কি অফিশিয়াল?</summary><p>না, এটা নিজের শেখার রেকর্ড। চাকরিতে আসল প্রমাণ হলো তোমার প্রজেক্ট, আর প্রতিটা পথে কোন অফিশিয়াল সার্টিফিকেশন কাজে লাগে সেটাও বলা আছে।</p></details>
@@ -760,6 +786,7 @@ a.go{border-radius:99px}
             <div class="card" id="achCard"></div>
             <div class="card settings">
               <label for="startDate">শুরুর তারিখ<input type="date" id="startDate"></label>
+              <div><div style="font-size:13px;color:var(--muted);margin-bottom:5px">শেখার গতি</div><div class="restdays pace" id="paceSel"></div></div>
               <div><div style="font-size:13px;color:var(--muted);margin-bottom:5px">ছুটির দিন (এই দিনে কাজ বসবে না)</div><div class="restdays" id="restDays"></div></div>
               <button class="btn installbtn" type="button" hidden><svg><use href="#i-download"/></svg>ফোনে অ্যাপ হিসেবে ইনস্টল করো</button>
               <div class="sync" id="sync"></div>
@@ -790,7 +817,7 @@ a.go{border-radius:99px}
       <section class="view" id="v-guide" hidden>
         <div class="pagehead"><div class="eyebrow">শুরু করার আগে</div><h1>গাইড</h1><p>সাইটটা কীভাবে ব্যবহার করবে, কী কী লাগবে, আর আটকে গেলে কী করবে।</p></div>
         <div class="guide">
-          <div class="card"><h3>সাইটটা কীভাবে চলে</h3><ul><li>"শুরু করো" চাপলে সেদিন Day 1।</li><li>প্রতিদিন "আজকের কাজ"-এ সেদিনের সেশন আসবে। কাজ শেষ হলে টিক দাও।</li><li>সেশনের সব কাজে টিক দিলে সেটা ✓ হবে, আর পরেরটা ক্যালেন্ডারের পরের তারিখে চলে যাবে।</li><li>কোনো দিন কাজ না করলে কিছু হারাবে না। বাকিগুলো নিজে থেকে সামনে সরে যাবে।</li><li>উপরের রঙিন বাটনে চাপলে পথ বদলানো যায়। প্রতিটা পথের প্রগ্রেস আলাদা থাকে।</li></ul></div>
+          <div class="card"><h3>সাইটটা কীভাবে চলে</h3><ul><li>"শুরু করো" চাপলে সেদিন Day 1।</li><li>প্রতিদিন "আজকের কাজ"-এ সেদিনের সেশন আসবে। কাজ শেষ হলে টিক দাও।</li><li>প্রতিটা সেশন চার ধাপে: <b>পড়ো</b> (কেন শিখছ আর মূল ধারণা), <b>দেখো</b> (ভিডিও), <b>করো</b> (হাতে-কলমে কাজ) আর <b>যাচাই</b> (নিজেকে প্রশ্ন, ভুল হলে আবার চেষ্টা)।</li><li>সব কাজে টিক দিলে সেশন ✓ হবে। কোনো দিনের তালা নেই: চাইলে সাথে সাথে পরের সেশন শুরু করো। দিনে একটার বেশি না চাইলে ডান পাশে "শেখার গতি" থেকে "দিনে একটা" বেছে নাও।</li><li>কোনো দিন কাজ না করলে কিছু হারাবে না। বাকিগুলো নিজে থেকে সামনে সরে যাবে।</li><li>উপরের রঙিন বাটনে চাপলে পথ বদলানো যায়। প্রতিটা পথের প্রগ্রেস আলাদা থাকে।</li></ul></div>
           <div class="card"><h3>একদম নতুন? ভিডিও দিয়ে শুরু করো</h3><ul><li>প্রতিটা পথের শুরুতে <b>"একদম শুরুর আগে"</b> ফেজ আছে: কম্পিউটারের বেসিক, টাইপিং, কীভাবে শিখতে হয়, টেক ইংরেজি আর CS50। আগে থেকে জানা থাকলে রোডম্যাপ পেজ থেকে বাদ দিতে পারো।</li><li>প্রতিটা সেশনে <b>"ভিডিও দেখে শেখো"</b> অংশ আছে। সেখানে ফ্রি পূর্ণাঙ্গ কোর্স সাইটের ভেতরেই চালানো যায়, আর বাংলা ভিডিও খোঁজার বাটনও আছে।</li><li>লম্বা লেখা পড়তে ভালো না লাগলে আগে ভিডিও দেখো, তারপর হাতে-কলমের কাজগুলো করো।</li><li>সব রিসোর্স ফ্রি। কোথাও টাকা লাগলে সেখানে আগে থেকেই পরিষ্কার লেখা আছে, আর ফ্রি বিকল্পও দেওয়া আছে।</li></ul></div>
           <div class="card"><h3>ফোনে অ্যাপের মতো ব্যবহার করো</h3><ul><li><b>Android (Chrome):</b> সাইট খুলে ডান পাশের ⋮ মেনু → <b>Install app</b> বা <b>Add to Home screen</b>। আজকের কাজ পেজে "অ্যাপ হিসেবে ইনস্টল করো" বাটনও আসতে পারে।</li><li><b>iPhone (Safari):</b> নিচের Share বাটন → <b>Add to Home Screen</b>।</li><li>তারপর হোম স্ক্রিনে Pothrekha আইকন থাকবে, খুললে সাধারণ অ্যাপের মতো চলবে।</li></ul></div>
           <div class="card"><h3>স্ট্রিক, অর্জন আর সার্টিফিকেট</h3><ul><li>যেদিন অন্তত একটা কাজে টিক দেবে, সেদিন স্ট্রিকে যোগ হবে। টানা যত দিন, তত বড় 🔥।</li><li>প্রথম সেশন, ১০ সেশন আর ৭ দিনের স্ট্রিকের মতো মাইলফলকে ব্যাজ পাবে।</li><li>কোনো Stage শেষ হলে রোডম্যাপ পেজ থেকে নিজের নামে সার্টিফিকেট ছবি নামাতে পারবে। এটা নিজের শেখার রেকর্ড, LinkedIn-এ শেয়ার করার মতো।</li><li>প্রতিটা সেশনে "আমার নোট" অংশে নিজের নোট লিখে রাখতে পারবে। নোট শুধু তুমি দেখতে পাও।</li></ul></div>
@@ -870,13 +897,20 @@ function usePath(id){
   PHASES=P.phases;DAYS=[];
   /* stable ids (phase key + index) so adding phases never shifts saved progress */
   PHASES.forEach((ph,pi)=>ph.days.forEach((d,di)=>DAYS.push(Object.assign({},d,{pi,id:ph.k+"."+(di+1),n:DAYS.length+1}))));
-  migrateIds();
+  migrateIds();pruneIds();
   TOTAL_TASKS=DAYS.reduce((a,d)=>a+d.tasks.length,0)||1;GLOSS=null;selected=null;viewMonth=null;peek=false;
   document.documentElement.style.setProperty("--pc",P.color);
   $("pathPickName").textContent=P.name;
   document.querySelector('meta[name="theme-color"]').setAttribute("content",P.color);
 }
 
+/* Drop progress for sessions that no longer exist (a path was restructured). */
+function pruneIds(){
+  const ok=new Set(DAYS.map(d=>d.id));
+  for(const k of Object.keys(state.done||{}))if(!ok.has(k.slice(0,k.lastIndexOf("-"))))delete state.done[k];
+  for(const k of Object.keys(state.completedOn||{}))if(!ok.has(k))delete state.completedOn[k];
+  for(const k of Object.keys(state.qz||{}))if(!ok.has(k))delete state.qz[k];
+}
 /* Old saves used "d<number>" ids counted without optional phases; convert once. */
 function migrateIds(){
   if(state.idv===2)return;
@@ -910,7 +944,7 @@ function schedule(){
   const doneToday=Object.values(state.completedOn).includes(t);let first=true;
   for(const d of DAYS){
     if(isDone(d)){map[d.id]=state.completedOn[d.id]||null;SPANS[d.id]=map[d.id]?[map[d.id]]:[];continue;}
-    if(first&&doneToday&&cursor===t&&doneCount(d)===0)cursor=nextStudy(addDays(t,1));
+    if(first&&doneToday&&state.pace==="daily"&&cursor===t&&doneCount(d)===0)cursor=nextStudy(addDays(t,1));
     first=false;map[d.id]=cursor;const span=[cursor];
     for(let k=1;k<dur(d);k++){cursor=nextStudy(addDays(cursor,1));span.push(cursor);}
     SPANS[d.id]=span;cursor=nextStudy(addDays(cursor,1));
@@ -984,23 +1018,35 @@ function renderDay(sched,cur){
     if(tk[1]){body.append(el("div",{},el("a",{class:"go",href:tk[1],target:"_blank",rel:"noopener"},icon("i-ext"),tk[1].replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,""))));}
     list.append(el("li",{class:"task"+(on?" checked":"")},el("button",{class:"cb",type:"button","aria-pressed":String(on),"aria-label":"টিক দাও: কাজ "+(i+1),onclick:()=>toggle(d,i)},icon("i-check")),body));
   });
-  const idx=DAYS.indexOf(d);
+  const idx=DAYS.indexOf(d),qs=quizFor(d),qa=(state.qz||{})[d.id]||{},qok=qs.filter((q,i)=>qa[i]===q.a).length;
+  const tasksDone=dc===d.tasks.length,quizDone=qs.length>0&&qok===qs.length;
+  const stepNav=el("nav",{class:"rsteps","aria-label":"এই সেশনের ধাপ"},
+    [["পড়ো","s-read",false],["দেখো","s-watch",false],["করো","s-do",tasksDone],qs.length?["যাচাই","s-check",quizDone]:null].filter(Boolean).map((x,k)=>
+      el("a",{href:"#",class:x[2]?"ok":"",onclick:e=>{e.preventDefault();document.getElementById(x[1])?.scrollIntoView({behavior:"smooth",block:"start"});}},el("i",{},x[2]?icon("i-check"):bnNum(k+1)),x[0])));
+  const H=(n,ic,t,sub)=>el("h3",{},el("span",{class:"snum"},bnNum(n)),t,sub?el("span",{class:"ssub"},sub):null);
+  const read=el("div",{class:"block",id:"s-read"},H(1,"i-bulb","পড়ো: কেন আর কী শিখছ"),el("p",{class:"why"},d.why));
+  if(d.terms&&d.terms.length)read.append(el("div",{class:"sublabel"},"আজকের মূল ধারণা"),el("div",{class:"terms"},d.terms.map(x=>el("div",{class:"term"},el("b",{},x[0]),el("span",{},x[1])))));
+  if(d.fix)read.append(el("div",{class:"sublabel"},P.id==="cyber"?"কীভাবে ঠেকানো হয়":"ভালো অনুশীলন"),el("p",{class:"fix"},d.fix));
+  const vb=videoBlock(d,ph);vb.id="s-watch";vb.querySelector("h3").replaceWith(H(2,"i-yt","দেখো: ভিডিওতে শেখো"));
   const blocks=[
     el("div",{class:"dayhero"},
       el("div",{},el("div",{class:"eyebrow"},"Day "+d.n+" · Stage "+(ph.s||1)+" "+STAGE_NAME[ph.s||1]+" · "+ph.t),el("h1",{},d.t),el("p",{class:"goal"},d.g),
         el("div",{class:"meta"},pill,el("span",{class:"pill"},"⏱ "+d.h),state.start&&date?el("span",{class:"pill"},fmtLong(date)):null)),ring),
-    el("div",{class:"block"},el("h3",{},icon("i-bulb"),"কেন শিখছ"),el("p",{class:"why"},d.why)),
-    videoBlock(d,ph),
-    el("div",{class:"block"},el("h3",{},icon("i-list"),"আজকের কাজ"),list)];
-  if(d.terms&&d.terms.length)blocks.push(el("div",{class:"block"},el("h3",{},icon("i-book"),"আজকের শব্দকোষ"),el("div",{class:"terms"},d.terms.map(x=>el("div",{class:"term"},el("b",{},x[0]),el("span",{},x[1]))))));
+    stepNav,read,vb,
+    el("div",{class:"block",id:"s-do"},H(3,"i-list","করো: হাতে-কলমে",bnNum(dc)+"/"+bnNum(d.tasks.length)+" শেষ"),list)];
+  if(qs.length)blocks.push(quizBlock(d,qs));
   blocks.push(notesBlock(d));
-  if(d.fix)blocks.push(el("div",{class:"block"},el("h3",{},icon("i-shield"),P.id==="cyber"?"কীভাবে ঠেকানো হয়":"ভালো অনুশীলন"),el("p",{class:"fix"},d.fix)));
+  const nx=DAYS[idx+1];
+  if(state.completedOn[d.id]&&nx)blocks.push(el("div",{class:"block donecard"},
+    el("div",{class:"dc-ic"},icon("i-check")),
+    el("div",{},el("b",{},"এই সেশন শেষ!"),el("p",{},isDone(nx)?"পরের সেশনটাও শেষ করা আছে।":"কোনো দিনের তালা নেই। চাইলে এখনই পরেরটা শুরু করো, নাহলে কাল আবার এখান থেকে।"),
+      el("button",{class:"btn path",onclick:()=>{selected=nx.id;peek=!!state.completedOn[nx.id];viewMonth=null;render();window.scrollTo({top:0,behavior:"smooth"});}},"পরের সেশন: "+nx.t.replace(/<[^>]+>/g,"")+" →"))));
   blocks.push(el("div",{class:"dayfoot"},
     el("div",{style:"display:flex;gap:8px"},
       el("button",{class:"btn",disabled:idx===0,onclick:()=>{selected=DAYS[idx-1].id;peek=true;viewMonth=null;render();window.scrollTo({top:0});}},"‹ আগের"),
       el("button",{class:"btn",disabled:idx===DAYS.length-1,onclick:()=>{selected=DAYS[idx+1].id;peek=true;viewMonth=null;render();window.scrollTo({top:0});}},"পরের ›")),
     !state.start?el("button",{class:"btn path",onclick:()=>{peek=false;render();}},"শুরু করার পেজে যাও"):
-    cur&&cur.id!==d.id?el("button",{class:"btn path",onclick:()=>{selected=cur.id;viewMonth=null;render();window.scrollTo({top:0});}},"চলমান সেশনে যাও"):null));
+    cur&&cur.id!==d.id&&!(state.completedOn[d.id]&&nx)?el("button",{class:"btn path",onclick:()=>{selected=cur.id;viewMonth=null;render();window.scrollTo({top:0});}},"চলমান সেশনে যাও"):null));
   $("dayPane").replaceChildren(el("article",{class:"sheet"},blocks));
 }
 function renderCal(sched,cur){
@@ -1022,9 +1068,54 @@ function renderCal(sched,cur){
   }
 }
 function renderSettings(){
+  const daily=state.pace==="daily";
+  $("paceSel").replaceChildren(
+    el("button",{type:"button","aria-pressed":String(!daily),title:"একটা সেশন শেষ হলে সাথে সাথে পরেরটা খুলে যাবে",onclick:()=>{delete state.pace;viewMonth=null;commit();}},"নিজের গতিতে, যত খুশি"),
+    el("button",{type:"button","aria-pressed":String(daily),title:"প্রতিদিন একটা করে সেশন",onclick:()=>{state.pace="daily";viewMonth=null;commit();}},"দিনে একটা"));
   const sd=$("startDate");if(document.activeElement!==sd)sd.value=state.start||"";
   $("restDays").replaceChildren(...BN_DOW.map((w,i)=>el("button",{type:"button","aria-pressed":String(state.rest.includes(i)),onclick:()=>{
     state.rest=state.rest.includes(i)?state.rest.filter(x=>x!==i):[...state.rest,i];if(state.rest.length>=7)state.rest=state.rest.filter(x=>x!==i);viewMonth=null;commit();}},w)));
+}
+
+/* ---------- Check questions (built from the session's own key ideas) ---------- */
+let TERMPOOL=null;
+const hsh=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0;};
+const clean=x=>String(x).replace(/<[^>]+>/g,"").trim();
+function quizFor(d){
+  if(!TERMPOOL||TERMPOOL.p!==P.id){TERMPOOL={p:P.id,all:[],byPh:{}};PHASES.forEach((ph,pi)=>{TERMPOOL.byPh[pi]=[];ph.days.forEach(x=>(x.terms||[]).forEach(t=>{if(t[0]&&t[1]&&clean(t[1]).length>4){const v=[clean(t[0]),clean(t[1])];TERMPOOL.byPh[pi].push(v);TERMPOOL.all.push(v);}}));});}
+  let own=(d.terms||[]).map(t=>[clean(t[0]),clean(t[1]||"")]).filter(t=>t[1].length>4);
+  if(own.length<2){const seen=new Set(own.map(t=>t[0]));for(const t of TERMPOOL.byPh[d.pi]){if(own.length>=3)break;if(!seen.has(t[0])){own.push(t);seen.add(t[0]);}}}
+  own=own.slice(0,3);if(own.length<1)return [];
+  return own.map((t,i)=>{
+    const forward=i%2===0,r0=hsh(d.id+":"+i);
+    const cand=[...TERMPOOL.byPh[d.pi],...TERMPOOL.all].filter(x=>x[0]!==t[0]&&x[1]!==t[1]);
+    const opts=[t],used=new Set([t[0]]);
+    for(let k=0;k<cand.length&&opts.length<4;k++){const c=cand[(r0+k*7919)%cand.length];if(!used.has(c[0])){used.add(c[0]);opts.push(c);}}
+    const ord=opts.map((o,j)=>[hsh(d.id+i+o[0]),o]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    return forward?{q:"এই কথাটা কোন ধারণার?",ctx:t[1],o:ord.map(o=>o[0]),a:ord.indexOf(t)}
+                  :{q:"“"+t[0]+"” মানে কী?",ctx:null,o:ord.map(o=>o[1]),a:ord.indexOf(t)};
+  });
+}
+function quizBlock(d,qs){
+  const box=el("div",{class:"block chk",id:"s-check"});
+  const draw=()=>{
+    const qa=(state.qz||{})[d.id]||{},ok=qs.filter((q,i)=>qa[i]===q.a).length;
+    box.replaceChildren(el("h3",{},el("span",{class:"snum"},bnNum(4)),"যাচাই করো: নিজেকে প্রশ্ন",el("span",{class:"ssub"},bnNum(ok)+"/"+bnNum(qs.length)+" সঠিক")),
+      el("p",{class:"vnote",style:"margin-top:0"},"আজকের মূল ধারণাগুলো থেকে প্রশ্ন। ভুল হলে আবার চেষ্টা করো, সঠিক উত্তর না পাওয়া পর্যন্ত।"),
+      ...qs.map((q,i)=>{const ch=qa[i],right=ch===q.a;
+        return el("div",{class:"qq"+(right?" right":"")},
+          el("div",{class:"qh"},el("span",{class:"mono"},"Q"+bnNum(i+1)),q.q),
+          q.ctx?el("blockquote",{},q.ctx):null,
+          el("div",{class:"qo"},q.o.map((o,j)=>el("button",{type:"button",disabled:right,class:ch===j?(right?"y":"n"):(right&&j===q.a?"y":""),onclick:()=>{
+            state.qz=Object.assign({},state.qz||{});state.qz[d.id]=Object.assign({},state.qz[d.id]||{},{[i]:j});if(j===q.a)markActive();
+            if(LS)lset(LS,acct);if(dbRef){clearTimeout(saveTimer);saveTimer=setTimeout(saveRemote,500);}draw();
+            const all=qs.every((x,k)=>(state.qz[d.id]||{})[k]===x.a);
+            const nav=document.querySelector('.rsteps a:last-child');if(nav&&all){nav.classList.add("ok");nav.firstChild.replaceChildren(icon("i-check"));}
+            if(all&&j===q.a)toast("সব উত্তর সঠিক ✓");
+          }},el("i",{},"কখগঘ"[j]),o))),
+          ch!=null&&!right?el("div",{class:"qmsg"},"হয়নি। আরেকবার ভাবো, অন্য একটা বেছে নাও।"):null);}));
+  };
+  draw();return box;
 }
 
 /* ---------- Videos ---------- */
@@ -1259,7 +1350,7 @@ function toggle(d,i){
     state.completedOn[d.id]=todayStr();const nx=currentDay();confetti();
     const st=PHASES[d.pi].s||1,sd=DAYS.filter(x=>(PHASES[x.pi].s||1)===st);
     if(sd.every(isDone))setTimeout(()=>toast("🎉 Stage "+st+" ("+STAGE_NAME[st]+") শেষ! রোডম্যাপ পেজ থেকে সার্টিফিকেট নামাতে পারবে।"),2600);
-    if(nx){const sc=schedule();toast("Day "+d.n+" শেষ ✓ পরের: "+nx.t+" ("+fmtShort(sc[nx.id])+")");selected=nx.id;viewMonth=null;peek=false;setTimeout(()=>window.scrollTo({top:0,behavior:"smooth"}),50);}
+    if(nx){toast("Day "+d.n+" শেষ ✓ নিচে প্রশ্নগুলো দেখে নাও, তারপর চাইলে এখনই পরের সেশন।");selected=d.id;peek=true;setTimeout(()=>document.querySelector("#s-check, .donecard")?.scrollIntoView({behavior:"smooth",block:"center"}),80);}
     else toast("পুরো পথ শেষ! তুমি এখন প্রফেশনাল পর্যায়ে। নিয়মিত প্র্যাকটিস চালিয়ে যাও।");
   }else if(!all&&isDone(d))delete state.completedOn[d.id];
   commit();
