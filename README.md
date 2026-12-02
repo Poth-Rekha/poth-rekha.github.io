@@ -6,7 +6,7 @@
 
 | Path | Sessions | What you become |
 |---|---|---|
-| Cyber Security (Hack Log) | 124 | SOC Analyst, Penetration Tester, AppSec Engineer |
+| Cyber Security (Hack Log) | 144 | SOC Analyst, Penetration Tester, AppSec Engineer |
 | AI & Machine Learning | 26 | ML Engineer, AI Engineer, Computer Vision / NLP Engineer |
 | Data Science & Analytics | 32 | Data Analyst, BI Analyst, Data Scientist |
 | Web Development | 30 | Frontend, Backend, Full-stack Developer |
@@ -36,6 +36,7 @@ paths/            one file per career path (content only)
   registry.js     path registry
   cyber-1.js      cyber security, stage 1
   cyber-2.js      cyber security, stages 2–3
+  cyber-3.js      cyber security: foundations, specialization, blue team, GRC
   cyber.js        cyber security path details
   ml.js  ds.js  web.js  devops.js
   foundation.js   optional "Before you begin" phase added to every path

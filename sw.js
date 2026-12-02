@@ -1,7 +1,7 @@
 /* Pothrekha service worker: the app opens offline; content updates arrive on the next visit. */
-const CACHE="pothrekha-v4";
+const CACHE="pothrekha-v5";
 const SHELL=["./","index.html","quiz.js","videos.js","favicon.svg","manifest.webmanifest","icons/icon-192.png",
-  "paths/registry.js","paths/cyber-1.js","paths/cyber-2.js","paths/cyber.js","paths/ml.js","paths/ds.js","paths/web.js","paths/devops.js","paths/foundation.js"];
+  "paths/registry.js","paths/cyber-1.js","paths/cyber-2.js","paths/cyber-3.js","paths/cyber.js","paths/ml.js","paths/ds.js","paths/web.js","paths/devops.js","paths/foundation.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
 self.addEventListener("fetch",e=>{
